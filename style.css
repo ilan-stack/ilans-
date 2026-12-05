@@ -441,6 +441,10 @@ section { padding: 130px 0; }
 .case:hover .case-media img { transform: translateY(var(--py, 0px)) scale(1.025); }
 .case:hover .case-media video { opacity: 1; transform: translateY(var(--py, 0px)) scale(1.025); }
 .case:hover .case-media img.has-video { opacity: 0; }
+/* a whole-site preview (the lab): the frame IS the page, so show all of it - no parallax oversize, no hover zoom */
+.case-media.fit.parallax img, .case-media.fit.parallax video { top: 0; height: 100%; }
+.case-media.fit img, .case-media.fit video,
+.case:hover .case-media.fit img, .case:hover .case-media.fit video { transform: none; }
 
 
 /* ============================================================

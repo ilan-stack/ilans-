@@ -133,7 +133,7 @@
     <link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="style.css?v=59">
+    <link rel="stylesheet" href="style.css?v=60">
 <!-- page transitions (js/pen-transition.js): cover the page before first paint when arriving from a transition -->
 <style>html.pen-arrive body::after{content:"";position:fixed;inset:0;z-index:2147483647;background:var(--bg,#0b0b0d);opacity:1;pointer-events:none}</style>
 <script>(function(){try{var d=document.documentElement,s=sessionStorage,a=+s.getItem('penArrive')||0,b=+s.getItem('penSoft')||0,n=Date.now();s.removeItem('penArrive');s.removeItem('penSoft');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(a&&n-a<5000)d.classList.add('pen-arrive');else if(b&&n-b<5000)d.classList.add('pen-arrive','pen-soft');else return;setTimeout(function(){d.classList.remove('pen-arrive','pen-soft')},3000);}catch(e){}})();</script>
@@ -359,7 +359,7 @@
         </article>
 
         <article class="case flip reveal c-amber" data-focus="lab">
-            <a href="lab/" class="case-media" aria-label="The lab, up close - open the 3D tour">
+            <a href="lab/" class="case-media fit" aria-label="The lab, up close - open the 3D tour">
                 <picture><source srcset="images/lab-preview.webp?v=2" type="image/webp"><img src="images/lab-preview.jpg?v=2" alt="The lab, up close - a laptop, keyboard and mouse lit in the dark, the first stop of a 3D tour through a home lab" class="has-video" loading="lazy" decoding="async"></picture>
                 <video data-src="videos/lab-preview.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
             </a>
