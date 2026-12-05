@@ -11,6 +11,21 @@ Works in Hebrew and English, in Tel Aviv or remote. Contact: ilan@ilans.net.
 - [Private, self-hosted AI](https://ilans.net/services/private-ai-on-your-own-hardware.html): open models on hardware the team owns; 25+ models on one $500 secondhand PC, zero cloud.
 - [AI implementation for organizations, in Hebrew](https://ai.ilans.net/): mapping, quick-win pilots, building and connecting to existing systems, training.
 
+## Roles
+
+- [Freelance Creative Technologist in Tel Aviv](https://ilans.net/roles/creative-technologist.html): AI tools for creative teams, inside After Effects, in the browser and on the team's own hardware.
+- [AI tools for UA, playable and game ad creative](https://ilans.net/roles/ai-tools-for-ua-and-playable-ads.html): 45+ AI production tools designed for playable-ad teams; 500+ rich media campaigns before AI.
+- [Design Engineer](https://ilans.net/roles/design-engineer.html): from the Figma file to the shipped product; Downshift on the App Store, Lens on web, Chrome and Android.
+
+## Try it yourself
+
+- [Try it live](https://ilans.net/try/): every live tool and agent on one page.
+- [WhatsApp AI assistant](https://wa.me/972552930661): an agent Ilan built; answers right away and passes messages to him.
+- [Lens in the Chrome Web Store](https://chromewebstore.google.com/detail/hckaknplfeioegmfhpopjndbiegkjabk)
+- [CarScan AI live demo](https://carscan.ilans.net/)
+- [Sprite Studio live tool](https://sprite-studio.ilans.net/)
+- [Downshift on the App Store](https://apps.apple.com/app/id6762042016)
+
 ## Selected work
 
 - [Lens](https://lens.ilans.net/): a free, non-profit reading and writing tool for people with dyslexia; web app, Chrome extension and Android, in four languages.
