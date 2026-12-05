@@ -76,6 +76,7 @@
         tvbox: '[data-focus="tvbox"]',
         pulse: '[data-focus="pulse"]',
         inside: '[data-focus="inside"]',
+        lab: '[data-focus="lab"]',
         carscan: '[data-focus="carscan"]',
         'roborock': '[data-focus="roborock"]',
         library: '[data-focus="library"]',
