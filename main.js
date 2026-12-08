@@ -1086,8 +1086,6 @@ function trackEvent(path) {
         { l: 'After Effects Hub',    k: 'Project', go: function() { focusCard('ae-hub'); } },
         { l: '3D Medical Devices',   k: 'Project', go: function() { focusCard('medical-3d'); } },
         { l: 'InkForge',             k: 'Project', go: function() { focusCard('inkforge'); } },
-        { l: 'Sprite Studio',        k: 'Project', go: function() { focusCard('sprite-studio'); } },
-        { l: 'Cubelets',             k: 'Project', go: function() { focusCard('cubelets'); } },
         { l: 'AI Studio',            k: 'Project', go: function() { focusCard('ai-studio'); } },
         { l: 'Talking Vacuum',       k: 'Project', go: function() { focusCard('roborock'); } },
         { l: 'Auto-Caption',         k: 'Project', go: function() { focusCard('auto-caption'); } },

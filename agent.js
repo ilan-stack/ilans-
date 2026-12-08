@@ -72,8 +72,6 @@
         tapersafe: '[data-focus="tapersafe"]',
         'ae-hub': '[data-focus="ae-hub"]',
         inkforge: '[data-focus="inkforge"]',
-        'sprite-studio': '[data-focus="sprite-studio"]',
-        cubelets: '[data-focus="cubelets"]',
         'ai-studio': '[data-focus="ai-studio"]',
         tvbox: '[data-focus="tvbox"]',
         pulse: '[data-focus="pulse"]',
