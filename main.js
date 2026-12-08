@@ -72,6 +72,37 @@ document.querySelectorAll('.case, .mini').forEach(function(card) {
     });
 });
 
+/* ── More projects: filter by kind; phones show 6 until "Show all" ── */
+(function() {
+    var grid = document.getElementById('moreGrid');
+    var bar = document.querySelector('.more-filter');
+    var toggle = document.getElementById('moreToggle');
+    if (!grid || !bar) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.mini[data-cat]'));
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll('button[data-filter]'));
+    buttons.forEach(function(b) {
+        var f = b.getAttribute('data-filter');
+        var n = f === 'all' ? cards.length : cards.filter(function(c) { return c.getAttribute('data-cat') === f; }).length;
+        var span = b.querySelector('.n'); if (span) span.textContent = n;
+        b.addEventListener('click', function() {
+            buttons.forEach(function(o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+            cards.forEach(function(c) {
+                var show = f === 'all' || c.getAttribute('data-cat') === f;
+                c.hidden = !show;
+                if (show) c.classList.add('visible');   // skip the reveal fade for cards shown by a filter
+            });
+            if (f !== 'all') grid.classList.remove('collapsed');
+            trackEvent('work-filter-' + f);
+        });
+    });
+    if (toggle) toggle.addEventListener('click', function() {
+        grid.classList.remove('collapsed');
+        toggle.hidden = true;
+        var seventh = cards[6]; if (seventh) seventh.classList.add('visible');
+        trackEvent('work-show-all');
+    });
+})();
+
 /* ── Skills: terminal decode-scramble cascade ──
    Each term resolves from random glyphs left-to-right, staggered
    down the row; hovering a term re-scrambles it briefly. ── */
@@ -1174,6 +1205,7 @@ function trackEvent(path) {
 (function() {
     var SECTIONS = [
         ['work', '01', 'Work'],
+        ['more-work', '02', 'More work'],
         ['about', '03', 'About'],
         ['skills', '04', 'Skills'],
         ['experience', '05', 'Experience'],

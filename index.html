@@ -133,7 +133,7 @@
     <link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="style.css?v=61">
+    <link rel="stylesheet" href="style.css?v=62">
 <!-- page transitions (js/pen-transition.js): cover the page before first paint when arriving from a transition -->
 <style>html.pen-arrive body::after{content:"";position:fixed;inset:0;z-index:2147483647;background:var(--bg,#0b0b0d);opacity:1;pointer-events:none}</style>
 <script>(function(){try{var d=document.documentElement,s=sessionStorage,a=+s.getItem('penArrive')||0,b=+s.getItem('penSoft')||0,n=Date.now();s.removeItem('penArrive');s.removeItem('penSoft');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(a&&n-a<5000)d.classList.add('pen-arrive');else if(b&&n-b<5000)d.classList.add('pen-arrive','pen-soft');else return;setTimeout(function(){d.classList.remove('pen-arrive','pen-soft')},3000);}catch(e){}})();</script>
@@ -178,16 +178,11 @@
             <p class="hero-desc">I design and build systems that turn manual creative workflows into scalable automation - from autonomous ad pipelines to AI tools used daily by <strong>100+ team members</strong>. My focus lives where AI meets creative production.</p>
             <div class="hero-links">
                 <a href="mailto:ilan@ilans.net?subject=Hello%20from%20ilans.net" class="btn btn-primary">Email me</a>
-                <a href="cv/" class="btn btn-outline">CV</a>
-                <a href="ilan-lenzner-profile.pdf" class="btn btn-outline" target="_blank" rel="noopener">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Profile
-                </a>
                 <a href="try/" class="btn btn-outline">Try it live</a>
-                <span class="hero-minor">or find me on <a href="https://github.com/ilan-stack" target="_blank" rel="noopener">GitHub</a> / <a href="https://www.linkedin.com/in/ilan-lenzner-395ba64/" target="_blank" rel="noopener">LinkedIn</a></span>
+                <span class="hero-minor">Hiring? <a href="cv/">CV &amp; PDFs</a> · <a href="https://github.com/ilan-stack" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/ilan-lenzner-395ba64/" target="_blank" rel="noopener">LinkedIn</a></span>
             </div>
             <p class="hero-proof">100+ creatives use my tools daily <span class="dot">·</span> 45+ AI production tools shipped <span class="dot">·</span> Live on the App Store</p>
-            <p class="hero-now"><span class="now-tag">Now</span>building <a href="https://lens-extension.online/" target="_blank" rel="noopener">Lens</a> - a free reading &amp; writing tool for people with dyslexia</p>
+            <p class="hero-now"><span class="now-tag">Now</span><span>building on-prem AI production tools at Playtika, and <a href="https://lens-extension.online/" target="_blank" rel="noopener">Lens</a> - a free reading &amp; writing tool for people with dyslexia</span></p>
         </div>
     </div>
     <a href="#work" class="scroll-hint">
@@ -206,70 +201,44 @@
             <h2 class="section-title">Things I've built.</h2>
         </div>
 
-        <article class="case reveal c-green" data-focus="lens">
-            <a href="https://lens-extension.online/" target="_blank" rel="noopener" class="case-media" aria-label="Lens - open live site">
-                <picture><source srcset="images/lens-preview.webp?v=4" type="image/webp"><img src="images/lens-preview.jpg?v=4" alt="Lens - a free reading and writing tool for people with dyslexia" class="has-video" loading="eager" decoding="async"></picture>
-                <video data-src="videos/lens-preview.mp4?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <article class="case reveal c-amber" data-focus="ae-hub">
+            <a href="https://ae-hub.ilans.net/" target="_blank" rel="noopener" class="case-media" aria-label="After Effects Hub - open the case study">
+                <picture><source srcset="images/settae-preview.webp" type="image/webp"><img src="images/settae-preview.jpg" alt="After Effects Hub - an AI panel docked inside After Effects" width="1920" height="977" loading="eager" decoding="async"></picture>
             </a>
             <div class="case-body">
-                <p class="case-kicker">Reading & writing tool · non-profit · AI accessibility</p>
-                <h3 class="case-title"><a href="https://lens-extension.online/" target="_blank" rel="noopener">Lens</a></h3>
-                <p class="case-line">A free reading & writing tool I built - non-profit - for students and pupils with dyslexia. Read-aloud with word-by-word karaoke, one-tap simplify, dictation, voice editing, translation and photo-to-text. Shipped as a web app, a Chrome extension and an Android app, in four languages, on a free-tier AI stack so it stays free for everyone who needs it.</p>
-                <p class="case-stat"><span class="case-stat-num">4</span><span class="case-stat-label">languages · web, extension &amp; app · no sign-up</span></p>
-                <p class="case-meta">Web app · Chrome extension · Android · Gemini · Groq · Azure Speech · Live usage dashboard</p>
+                <p class="case-kicker">Production AI · After Effects extension · Sett <span class="badge">● Used daily</span></p>
+                <h3 class="case-title"><a href="https://ae-hub.ilans.net/" target="_blank" rel="noopener">After Effects Hub</a></h3>
+                <p class="case-line">Motion designers kept leaving After Effects for a dozen AI tools: export a frame, switch tabs, wait, download, re-import. I put ten AI modules inside the panel instead - image expansion, upscaling, background removal, video generation, audio and copywriting - and the result drops straight back onto the timeline. Built at Sett for a playable-ad production team that uses it every day.</p>
+                <p class="case-stat"><span class="case-stat-num">100+</span><span class="case-stat-label">person creative team, daily, without leaving the timeline</span></p>
+                <p class="case-meta">CEP extension · ExtendScript · Kling · ElevenLabs · Designed &amp; built end to end</p>
                 <div class="case-links">
-                    <a href="https://lens-extension.online/" target="_blank" rel="noopener" class="link-pill">Live site →</a>
-                    <a href="https://lens.ilans.net/" target="_blank" rel="noopener" class="link-plain">Case study →</a>
+                    <a href="https://ae-hub.ilans.net/" target="_blank" rel="noopener" class="link-pill">Case study →</a>
+                    <a href="https://github.com/ilan-stack/after-effects-hub" target="_blank" rel="noopener" class="link-plain">GitHub →</a>
                 </div>
             </div>
         </article>
 
-        <article class="case flip reveal c-teal" data-focus="inside">
-            <a href="https://inside.ilans.net/" target="_blank" rel="noopener" class="case-media" aria-label="INSIDE - read the case study">
-                <picture><source srcset="images/inside-preview.webp" type="image/webp"><img src="images/inside-preview.jpg" alt="INSIDE Studio - a chest CT cut open in 3D, every organ in its own colour, found by AI" class="has-video" loading="lazy" decoding="async"></picture>
-                <video data-src="videos/inside-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-            </a>
-            <div class="case-body">
-                <p class="case-kicker">Medical imaging · AI segmentation · Pen input <span class="badge">● Work in progress</span></p>
-                <h3 class="case-title"><a href="https://inside.ilans.net/" target="_blank" rel="noopener">INSIDE</a></h3>
-                <p class="case-line">Imaging software you work with a pen. Bring in any CT or MRI, from a disc, a folder or a file, and it opens in 3D with every organ already found and named by TotalSegmentator. Ask for one and it lifts out in under two seconds; cut, measure, read the value under the pen, and export the organ as an STL for printing. It started on one real body's photographed sections, where SAM 2 traces what you point at and Claude names it. The fun part was what fought back: SAM didn't know where a heart ends, and the CT and MRI came in 1990s formats I had to decode and stitch myself.</p>
-                <p class="case-stat"><span class="case-stat-num">81</span><span class="case-stat-label">organs and bones found in a chest CT, in 83 seconds, on one PC</span></p>
-                <p class="case-meta">WebGL2 volume raymarcher · TotalSegmentator · SAM 2.1 · Claude Opus 5.5 · DICOM · STL · RTX 3060 · Wacom Cintiq 16 · Visible Human Project (NLM)</p>
-                <div class="case-links">
-                    <a href="https://inside.ilans.net/" target="_blank" rel="noopener" class="link-pill">Case study →</a>
-                </div>
+        <article class="case flip reveal c-amber" data-focus="playtika">
+            <div class="case-media portal" role="img" aria-label="Diagram: six AI production tools on one internal portal - PSD Retheme, Loc Studio, Icon Studio, Spine Extract, AI Studio and Sprite Studio">
+                <div class="portal-bar" aria-hidden="true"><i></i><i></i><i></i><span>AI tools portal · internal network</span></div>
+                <ul class="portal-grid" aria-hidden="true">
+                    <li><b>PSD Retheme</b><span>live PSD + a prompt in, rethemed live PSD out</span></li>
+                    <li><b>Loc Studio</b><span>translate, check, several AI reviewers per string</span></li>
+                    <li><b>Icon Studio</b><span>new icons in an existing set's style</span></li>
+                    <li><b>Spine Extract</b><span>extract, cut atlases, transplant characters</span></li>
+                    <li class="own"><b>AI Studio</b><span>on-prem ComfyUI studio · my own tool</span></li>
+                    <li class="own"><b>Sprite Studio</b><span>video to spritesheet · my own tool</span></li>
+                </ul>
+                <p class="portal-foot" aria-hidden="true">on-prem GPU server · one container per tool · nginx</p>
             </div>
-        </article>
-
-        <article class="case reveal c-teal" data-focus="tapersafe">
-            <a href="https://apps.apple.com/gb/app/tapersafe/id6762042016" target="_blank" rel="noopener" class="case-media" aria-label="Downshift - view on the App Store">
-                <picture><source srcset="images/tapersafe-preview.webp" type="image/webp"><img src="images/tapersafe-preview.png" alt="Downshift iOS app screens" loading="lazy" decoding="async"></picture>
-            </a>
             <div class="case-body">
-                <p class="case-kicker">iOS app · Digital health <span class="badge">● Live on App Store</span></p>
-                <h3 class="case-title"><a href="https://apps.apple.com/gb/app/tapersafe/id6762042016" target="_blank" rel="noopener">Downshift</a></h3>
-                <p class="case-line">Safe, guided medication tapering. Patient and provider modes, on-device privacy, daily dose reminders, and QR plan sharing between clinicians and patients. Designed, built, and shipped end-to-end.</p>
-                <p class="case-stat"><span class="case-stat-num">100%</span><span class="case-stat-label">on-device - health data never leaves the phone</span></p>
-                <p class="case-meta">React Native · Expo · Supabase · Healthcare UX</p>
+                <p class="case-kicker">Internal AI tools · Game studio · On-prem GPU <span class="badge">● 2026 - present</span></p>
+                <h3 class="case-title"><a href="cv/">AI Production Portal · Playtika</a></h3>
+                <p class="case-line">As AI Creative Specialist (contract) at Playtika, I built and deployed an internal portal of six AI production tools in my first month, each in its own container behind nginx on an on-prem GPU server. PSD Retheme rethemes a layered game-UI Photoshop file of up to ~10 GB from a text prompt and returns a live PSD, with text, effects and smart objects still editable. Loc Studio sends every string to several independent AI reviewers and asks a human only where the evidence is weak. Two of the six, AI Studio and Sprite Studio, are my own pre-existing tools, deployed for the team.</p>
+                <p class="case-stat"><span class="case-stat-num">6</span><span class="case-stat-label">AI production tools, built and deployed in month one</span></p>
+                <p class="case-meta">Python · Docker · nginx · On-prem GPU · Photoshop PSD · Spine · ComfyUI · Internal - no public demo</p>
                 <div class="case-links">
-                    <a href="https://apps.apple.com/gb/app/tapersafe/id6762042016" target="_blank" rel="noopener" class="link-pill">App Store →</a>
-                    <a href="https://tapersafe.ilans.net/" target="_blank" rel="noopener" class="link-plain">Case study →</a>
-                </div>
-            </div>
-        </article>
-
-        <article class="case flip reveal c-teal" data-focus="medical-3d">
-            <a href="https://3dmedical.ilans.net/" target="_blank" rel="noopener" class="case-media" aria-label="3D Medical Devices - open the full story">
-                <picture><source srcset="images/medical3d-preview.webp?v=4" type="image/webp"><img src="images/medical3d-preview.jpg?v=4" alt="Patient wearing a custom 3D-printed radiotherapy immobilization mask" loading="lazy" decoding="async" style="inset:6%;width:88%;height:88%;object-fit:cover;border-radius:8px;transform:none"></picture>
-            </a>
-            <div class="case-body">
-                <p class="case-kicker">3D printing · Physical product <span class="badge">● Used on real patients</span></p>
-                <h3 class="case-title"><a href="https://3dmedical.ilans.net/" target="_blank" rel="noopener">3D Medical Devices</a></h3>
-                <p class="case-line">Custom 3D-printed devices, immobilization masks, splints, and surgical planning models - designed with surgeons and used on real patients across five departments at Rabin Medical Center. The chapter where the making happens in atoms, not pixels.</p>
-                <p class="case-stat"><span class="case-stat-num">5</span><span class="case-stat-label">hospital departments, real patients</span></p>
-                <p class="case-meta">3D printing · CAD · Radiotherapy · Orthopedics · ENT · Rehabilitation · Urology</p>
-                <div class="case-links">
-                    <a href="https://3dmedical.ilans.net/" target="_blank" rel="noopener" class="link-pill">Full story →</a>
+                    <a href="cv/" class="link-pill">Details in my CV →</a>
                 </div>
             </div>
         </article>
@@ -290,141 +259,37 @@
             </div>
         </article>
 
-        <article class="case flip reveal c-teal" data-focus="tvbox">
-            <a href="https://tvbox.ilans.net/" target="_blank" rel="noopener" class="case-media" aria-label="The TV That Talks Back - read the case study">
-                <picture><source srcset="images/tvbox-preview.webp" type="image/webp"><img src="images/tvbox-preview.jpg" alt="The TV That Talks Back - a spare TV box showing a wall dashboard and a voice AI, driven from a phone app" class="has-video" loading="lazy" decoding="async"></picture>
-                <video data-src="videos/tvbox-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        <article class="case flip reveal c-green" data-focus="lens">
+            <a href="https://lens-extension.online/" target="_blank" rel="noopener" class="case-media" aria-label="Lens - open live site">
+                <picture><source srcset="images/lens-preview.webp?v=4" type="image/webp"><img src="images/lens-preview.jpg?v=4" alt="Lens - a free reading and writing tool for people with dyslexia" class="has-video" loading="lazy" decoding="async"></picture>
+                <video data-src="videos/lens-preview.mp4?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>
             </a>
             <div class="case-body">
-                <p class="case-kicker">Voice AI · Smart home · Android TV <span class="badge">● EN / עב</span></p>
-                <h3 class="case-title"><a href="https://tvbox.ilans.net/" target="_blank" rel="noopener">The TV That Talks Back</a></h3>
-                <p class="case-line">We replaced the living-room streamer, and the old Xiaomi box ended up in my room. One night later it was a wall dashboard, a home AI with a sense of humor that answers out loud, and a phone app that drives all of it - it reads my calendar and mail, and puts things on YouTube when I ask. The fun part was what fought back: the remote's microphone belongs to Google, and a 2 GB box can't listen and draw at once.</p>
-                <p class="case-stat"><span class="case-stat-num">1</span><span class="case-stat-label">night · from a box nobody needed to a TV that answers</span></p>
-                <p class="case-meta">Python stdlib · Claude Sonnet 5.5 + tool use · adb over wifi · 17 KB kiosk app · PWA · Tailscale · Azure voice</p>
+                <p class="case-kicker">Reading & writing tool · non-profit · AI accessibility</p>
+                <h3 class="case-title"><a href="https://lens-extension.online/" target="_blank" rel="noopener">Lens</a></h3>
+                <p class="case-line">A free reading & writing tool I built - non-profit - for students and pupils with dyslexia. Read-aloud with word-by-word karaoke, one-tap simplify, dictation, voice editing, translation and photo-to-text. Shipped as a web app, a Chrome extension and an Android app, in four languages, on a free-tier AI stack so it stays free for everyone who needs it.</p>
+                <p class="case-stat"><span class="case-stat-num">4</span><span class="case-stat-label">languages · web, extension &amp; app · no sign-up</span></p>
+                <p class="case-meta">Web app · Chrome extension · Android · Gemini · Groq · Azure Speech · Live usage dashboard</p>
                 <div class="case-links">
-                    <a href="https://tvbox.ilans.net/" target="_blank" rel="noopener" class="link-pill">Case study →</a>
+                    <a href="https://lens-extension.online/" target="_blank" rel="noopener" class="link-pill">Live site →</a>
+                    <a href="https://lens.ilans.net/" target="_blank" rel="noopener" class="link-plain">Case study →</a>
                 </div>
             </div>
         </article>
 
-        <article class="case reveal c-lime" data-focus="dnswatch">
-            <a href="https://dnswatch.ilans.net/" target="_blank" rel="noopener" class="case-media" aria-label="dnswatch - read the case study">
-                <picture><source srcset="images/dnswatch-preview.webp" type="image/webp"><img src="images/dnswatch-preview.jpg" alt="dnswatch - a live list of every domain a household's devices contacted, with advertising and tracking domains struck through" loading="lazy" decoding="async"></picture>
-            </a>
-            <div class="case-body">
-                <p class="case-kicker">Network observability · Local AI <span class="badge">● Built in one afternoon</span></p>
-                <h3 class="case-title"><a href="https://dnswatch.ilans.net/" target="_blank" rel="noopener">dnswatch</a></h3>
-                <p class="case-line">Every device you own talks to the internet constantly and there is no screen that shows you to whom. So I put the phone book in the house: a resolver that logs every request, names the company behind it using a model running on my own GPU, and can simply not answer. The interesting part is what it admits: asked to identify domains, one model invented a company for six out of six names I had made up, so the interface marks every claim as verified fact or model guess, and leaves a fifth of them openly unrecognised.</p>
-                <p class="case-stat"><span class="case-stat-num">154</span><span class="case-stat-label">companies contacted in one afternoon · 1 in 5 requests now blocked</span></p>
-                <p class="case-meta">Python stdlib only · qwen2.5 on local GPU · DNS-over-HTTPS · WireGuard · Deep CNAME inspection · No dependencies</p>
-                <div class="case-links">
-                    <a href="https://dnswatch.ilans.net/" target="_blank" rel="noopener" class="link-pill">Case study →</a>
-                    <a href="https://dnswatch.ilans.net/simple" target="_blank" rel="noopener" class="case-link">Explained simply →</a>
-                </div>
-            </div>
-        </article>
-
-        <article class="case flip reveal c-lime" data-focus="roborock">
-            <a href="https://roborock-case.ilans.net/" target="_blank" rel="noopener" class="case-media" aria-label="Talking Vacuum - read the case study">
-                <picture><source srcset="images/roborock-preview.webp" type="image/webp"><img src="images/roborock-preview.jpg" alt="Talking Vacuum - a dashboard for a Roborock with its live floor plan" class="has-video" loading="lazy" decoding="async"></picture>
-                <video data-src="videos/roborock-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-            </a>
-            <div class="case-body">
-                <p class="case-kicker">AI + IoT · Natural-language control</p>
-                <h3 class="case-title"><a href="https://roborock-case.ilans.net/" target="_blank" rel="noopener">Talking Vacuum</a></h3>
-                <p class="case-line">I told my Roborock "there's dirt near the left window, by the carpet" - it worked out which spot that was, cleaned it, and came home. A model reads the robot's real floor plan and rooms and turns one sentence, in Hebrew or English, into one concrete action. Around it, a dashboard that rebuilds what the vendor app does: the live map, battery, fan and mop settings, part wear and cleaning history.</p>
-                <p class="case-meta">Python · Flask · Claude Haiku · python-roborock · Floor-plan parser · No vendor app</p>
-                <div class="case-links">
-                    <a href="https://roborock-case.ilans.net/" target="_blank" rel="noopener" class="link-pill">Case study →</a>
-                    <a href="https://github.com/ilan-stack/roborock-ai-dashboard" target="_blank" rel="noopener" class="case-link">GitHub →</a>
-                </div>
-            </div>
-        </article>
-
-        <article class="case reveal c-teal" data-focus="pulse">
-            <a href="https://pulse.ilans.net/" target="_blank" rel="noopener" class="case-media" aria-label="House Pulse - open the live demo and case study">
-                <picture><source srcset="images/pulse-preview.webp?v=3" type="image/webp"><img src="images/pulse-preview.jpg?v=3" alt="House Pulse - a 3D galaxy of a network's internet traffic, with the router at the core and a phone remote beside it" class="has-video" loading="lazy" decoding="async"></picture>
-                <video data-src="videos/pulse-preview.mp4?v=3" muted loop playsinline preload="none" aria-hidden="true"></video>
-            </a>
-            <div class="case-body">
-                <p class="case-kicker">Network visualization · three.js · Local AI <span class="badge">● Live demo</span></p>
-                <h3 class="case-title"><a href="https://pulse.ilans.net/" target="_blank" rel="noopener">House Pulse</a></h3>
-                <p class="case-line">Every device on a network keeps asking the internet for directions. I built the router that sees every one of those requests, and a real-time 3D view that draws each one as a flight of light - device, router, brand - with ads and trackers bursting red on the router's shield. It runs full-screen on a Raspberry Pi 5, a phone app picks what it shows, and the case page lets you drive the real thing. Then I asked a local model to explain the traffic, and learned more from the one time it was confidently wrong.</p>
-                <p class="case-stat"><span class="case-stat-num">11,010</span><span class="case-stat-label">DNS requests in one day · 1 in 3 blocked before it left</span></p>
-                <p class="case-meta">Banana Pi R3 · OpenWrt · AdGuard Home · three.js + bloom · Raspberry Pi 5 kiosk · PWA · Local LLMs</p>
-                <div class="case-links">
-                    <a href="https://pulse.ilans.net/" target="_blank" rel="noopener" class="link-pill">Live demo →</a>
-                </div>
-            </div>
-        </article>
-
-        <article class="case flip reveal c-amber" data-focus="lab">
-            <a href="lab/" class="case-media fit" aria-label="The lab, up close - open the 3D tour">
-                <picture><source srcset="images/lab-preview.webp?v=2" type="image/webp"><img src="images/lab-preview.jpg?v=2" alt="The lab, up close - a laptop, keyboard and mouse lit in the dark, the first stop of a 3D tour through a home lab" class="has-video" loading="lazy" decoding="async"></picture>
-                <video data-src="videos/lab-preview.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
-            </a>
-            <div class="case-body">
-                <p class="case-kicker">three.js · 3D modelling · Scroll story <span class="badge">● Live</span></p>
-                <h3 class="case-title"><a href="lab/">The lab, up close</a></h3>
-                <p class="case-line">Every device that runs my house, rebuilt in 3D and lined up on one scroll. Most of the models are my own: a Pi 5 whose case opens up around its board, a network cabinet modelled in OpenSCAD, screens that play the real dashboards on demo data. Scroll, or click a device, and the camera flies on to the next one, with what I built on it. Because I can.</p>
-                <p class="case-stat"><span class="case-stat-num">8</span><span class="case-stat-label">devices · one scroll, from the desk to the Flipper</span></p>
-                <p class="case-meta">three.js · Blender · OpenSCAD · Ambient occlusion + bloom · Floor reflections · Responsive · Also served from my home server</p>
-                <div class="case-links">
-                    <a href="lab/" class="link-pill">Open the lab →</a>
-                </div>
-            </div>
-        </article>
-
-        <!-- MORE PROJECTS -->
-        <div class="reveal more-head">
+        <!-- MORE PROJECTS: 16 more, filterable; phones show 6 until "Show all" -->
+        <div class="reveal more-head" id="more-work">
             <p class="section-label"><span class="idx">02</span> More projects</p>
         </div>
-        <div class="mini-grid stagger">
-            <div class="mini reveal c-amber" style="--i:0" data-focus="ae-hub">
-                <a href="https://ae-hub.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="After Effects Hub - open the case study">
-                    <picture><source srcset="images/settae-preview.webp" type="image/webp"><img src="images/settae-preview.jpg" alt="After Effects Hub extension panel" loading="lazy" decoding="async"></picture>
-                </a>
-                <div class="mini-body">
-                    <h3 class="mini-title"><a href="https://ae-hub.ilans.net/" target="_blank" rel="noopener">After Effects Hub</a> <span class="chip">Production AI</span></h3>
-                    <p class="mini-desc">Ten AI modules embedded directly inside After Effects: image expansion, upscaling, background removal, video generation, audio, copywriting. Used daily by a 100+ person creative team, without leaving the timeline.</p>
-                    <div class="mini-links">
-                        <a href="https://github.com/ilan-stack/after-effects-hub" target="_blank" rel="noopener">GitHub →</a>
-                        <a href="https://ae-hub.ilans.net/" target="_blank" rel="noopener" class="case-link">Case study →</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mini reveal c-coral" style="--i:1" data-focus="carscan">
-                <a href="https://carscan.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="CarScan AI - try the live demo">
-                    <picture><source srcset="images/carscan-preview.webp" type="image/webp"><img src="images/carscan-preview.jpg" alt="CarScan AI - photograph a car and the app identifies it and checks dealer inventory" loading="lazy" decoding="async"></picture>
-                </a>
-                <div class="mini-body">
-                    <h3 class="mini-title"><a href="https://carscan.ilans.net/" target="_blank" rel="noopener">CarScan AI</a> <span class="chip">Live demo</span></h3>
-                    <p class="mini-desc">Photograph any car and a vision model names the make, model and year, then checks it against a dealer inventory of 177 vehicles. Identification and catalog matching are deliberately separate, so an unstocked model returns nothing rather than a lookalike. Works on a phone.</p>
-                    <div class="mini-links">
-                        <a href="https://carscan.ilans.net/" target="_blank" rel="noopener">Try the demo →</a>
-                        <a href="https://car-scanner-case.vercel.app/en/" target="_blank" rel="noopener" class="case-link">Case study →</a>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="mini reveal c-coral" style="--i:2" data-focus="inkforge">
-                <a href="https://inkforge.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="InkForge - open the case study">
-                    <picture><source srcset="images/inkforge-preview.webp" type="image/webp"><img src="images/inkforge-preview.jpg" alt="InkForge" class="has-video" loading="lazy" decoding="async"></picture>
-                    <video data-src="videos/inkforge-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-                </a>
-                <div class="mini-body">
-                    <h3 class="mini-title"><a href="https://inkforge.ilans.net/" target="_blank" rel="noopener">InkForge</a></h3>
-                    <p class="mini-desc">A full drawing app, built twice: native macOS in Swift, plus a cross-platform rebuild for Windows and Linux. Pressure brushes, layers, animation, and built-in AI.</p>
-                    <div class="mini-links">
-                        <a href="https://inkforge.ilans.net/" target="_blank" rel="noopener">Case study →</a>
-                        <a href="https://github.com/ilan-stack/InkForge" target="_blank" rel="noopener" class="case-link">GitHub →</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mini reveal c-amber" style="--i:3" data-focus="sprite-studio">
+        <div class="more-filter reveal" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" aria-pressed="true">All <span class="n"></span></button>
+            <button type="button" data-filter="creative" aria-pressed="false">Creative production AI <span class="n"></span></button>
+            <button type="button" data-filter="agents" aria-pressed="false">Agents &amp; local AI <span class="n"></span></button>
+            <button type="button" data-filter="products" aria-pressed="false">Products &amp; health <span class="n"></span></button>
+            <button type="button" data-filter="lab" aria-pressed="false">Hardware &amp; home lab <span class="n"></span></button>
+        </div>
+        <div class="mini-grid stagger collapsed" id="moreGrid">
+            <div class="mini reveal c-amber" data-focus="sprite-studio" data-cat="creative" style="--i:0">
                 <a href="https://sprite-studio-nine.vercel.app" target="_blank" rel="noopener" class="mini-media framed" aria-label="Sprite Studio - open live tool">
                     <picture><source srcset="images/spritestudio-preview.webp" type="image/webp"><img src="images/spritestudio-preview.jpg" alt="Sprite Studio" class="has-video" loading="lazy" decoding="async"></picture>
                     <video data-src="videos/spritestudio-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -439,62 +304,49 @@
                 </div>
             </div>
 
-            <div class="mini reveal c-coral" style="--i:4" data-focus="cubelets">
-                <a href="https://cubelets.vercel.app/" target="_blank" rel="noopener" class="mini-media" aria-label="Cubelets - play">
-                    <picture><source srcset="images/cubelets-preview.webp" type="image/webp"><img src="images/cubelets-preview.png" alt="Cubelets" loading="lazy" decoding="async"></picture>
+            <div class="mini reveal c-coral" data-focus="carscan" data-cat="agents" style="--i:1">
+                <a href="https://carscan.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="CarScan AI - try the live demo">
+                    <picture><source srcset="images/carscan-preview.webp" type="image/webp"><img src="images/carscan-preview.jpg" alt="CarScan AI - photograph a car and the app identifies it and checks dealer inventory" loading="lazy" decoding="async"></picture>
                 </a>
                 <div class="mini-body">
-                    <h3 class="mini-title"><a href="https://cubelets.vercel.app/" target="_blank" rel="noopener">Cubelets</a> <span class="chip violet">Playable</span></h3>
-                    <p class="mini-desc">A cozy voxel merge-puzzle PWA - game design, art direction, and code, end-to-end.</p>
+                    <h3 class="mini-title"><a href="https://carscan.ilans.net/" target="_blank" rel="noopener">CarScan AI</a> <span class="chip">Live demo</span></h3>
+                    <p class="mini-desc">Photograph any car and a vision model names the make, model and year, then checks it against a dealer inventory of 177 vehicles. Identification and catalog matching are deliberately separate, so an unstocked model returns nothing rather than a lookalike. Works on a phone.</p>
                     <div class="mini-links">
-                        <a href="https://cubelets.vercel.app/" target="_blank" rel="noopener">Play →</a>
-                        <a href="https://cubelets.ilans.net/" target="_blank" rel="noopener" class="case-link">Case study →</a>
+                        <a href="https://carscan.ilans.net/" target="_blank" rel="noopener">Try the demo →</a>
+                        <a href="https://car-scanner-case.vercel.app/en/" target="_blank" rel="noopener" class="case-link">Case study →</a>
                     </div>
                 </div>
             </div>
 
-            <div class="mini reveal c-coral" style="--i:5" data-focus="window-layouts">
-                <a href="https://layouts.ilans.net/" target="_blank" rel="noopener" class="mini-media framed" aria-label="Window Layouts - open the site">
-                    <div class="wl-demo" id="wlDemo" aria-hidden="true"></div>
+            <div class="mini reveal c-teal" data-focus="inside" data-cat="products" style="--i:2">
+                <a href="https://inside.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="INSIDE - read the case study">
+                    <picture><source srcset="images/inside-preview.webp" type="image/webp"><img src="images/inside-preview.jpg" alt="INSIDE Studio - a chest CT cut open in 3D, every organ in its own colour, found by AI" class="has-video" loading="lazy" decoding="async"></picture>
+                    <video data-src="videos/inside-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </a>
                 <div class="mini-body">
-                    <h3 class="mini-title"><a href="https://layouts.ilans.net/" target="_blank" rel="noopener">Window Layouts</a></h3>
-                    <p class="mini-desc">A free macOS menubar app that snaps your open windows into place. It picks the grid from how many windows are open and the shape of your screen.</p>
+                    <h3 class="mini-title"><a href="https://inside.ilans.net/" target="_blank" rel="noopener">INSIDE</a> <span class="chip">Work in progress</span></h3>
+                    <p class="mini-desc">Imaging software you work with a pen. Bring in any CT or MRI and it opens in 3D with every organ already found and named by TotalSegmentator; lift one out, cut, measure, and export it as an STL for printing.</p>
                     <div class="mini-links">
-                        <a href="https://layouts.ilans.net/" target="_blank" rel="noopener">Site →</a>
+                        <a href="https://inside.ilans.net/" target="_blank" rel="noopener">Case study →</a>
                     </div>
                 </div>
             </div>
 
-            <div class="mini reveal c-violet" style="--i:6" data-focus="library">
-                <a href="https://library-case.ilans.net/" target="_blank" rel="noopener" class="mini-media framed" aria-label="The Library Nobody Opened - open case study">
-                    <picture><source srcset="images/library-preview.webp" type="image/webp"><img src="images/library-preview.jpg" alt="Two landing pages built by two agents from the same prompt, side by side" loading="lazy" decoding="async"></picture>
+            <div class="mini reveal c-teal" data-focus="tapersafe" data-cat="products" style="--i:3">
+                <a href="https://apps.apple.com/gb/app/tapersafe/id6762042016" target="_blank" rel="noopener" class="mini-media" aria-label="Downshift - view on the App Store">
+                    <picture><source srcset="images/tapersafe-preview.webp" type="image/webp"><img src="images/tapersafe-preview.png" alt="Downshift iOS app screens" loading="lazy" decoding="async"></picture>
                 </a>
                 <div class="mini-body">
-                    <h3 class="mini-title"><a href="https://library-case.ilans.net/" target="_blank" rel="noopener">The Library Nobody Opened</a> <span class="chip">AI agents</span></h3>
-                    <p class="mini-desc">I built the shared asset library that is supposed to stop me rewriting the same code, and offered it to four fresh coding agents on tasks that matched it word for word. Zero pulls. A controlled test of pull versus push.</p>
+                    <h3 class="mini-title"><a href="https://apps.apple.com/gb/app/tapersafe/id6762042016" target="_blank" rel="noopener">Downshift</a> <span class="chip">Live on App Store</span></h3>
+                    <p class="mini-desc">Safe, guided medication tapering. Patient and provider modes, on-device privacy, daily dose reminders, and QR plan sharing between clinicians and patients. Designed, built, and shipped end-to-end.</p>
                     <div class="mini-links">
-                        <a href="https://ilans.net/writing/the-library-nobody-opened.html">Write-up →</a>
-                        <a href="https://library-case.ilans.net/" target="_blank" rel="noopener" class="case-link">Case study →</a>
+                        <a href="https://apps.apple.com/gb/app/tapersafe/id6762042016" target="_blank" rel="noopener">App Store →</a>
+                        <a href="https://tapersafe.ilans.net/" target="_blank" rel="noopener" class="case-link">Case study →</a>
                     </div>
                 </div>
             </div>
 
-            <div class="mini reveal c-teal" style="--i:7" data-focus="stream-deck">
-                <a href="writing/eight-keys-between-me-and-the-agents.html" class="mini-media framed" aria-label="Eight Keys for My Agents - read the write-up">
-                    <picture><source srcset="images/streamdeck-preview.webp" type="image/webp"><img src="images/streamdeck-preview.jpg" alt="A Stream Deck Neo on a desk with icon keys and a clock on its display" loading="lazy" decoding="async"></picture>
-                </a>
-                <div class="mini-body">
-                    <h3 class="mini-title"><a href="writing/eight-keys-between-me-and-the-agents.html">Eight Keys for My Agents</a> <span class="chip">AI agents + hardware</span></h3>
-                    <p class="mini-desc">A Stream Deck with its software thrown out, wired straight into Claude Code. Agents ask permission on a physical key, show their progress, and pause or stop when I press. Plus voice commands and a page of every running session.</p>
-                    <div class="mini-links">
-                        <a href="writing/eight-keys-between-me-and-the-agents.html">Write-up →</a>
-                        <a href="https://github.com/ilan-stack/streamdeck-agents" target="_blank" rel="noopener" class="case-link">GitHub →</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mini reveal c-amber" style="--i:8" data-focus="auto-caption">
+            <div class="mini reveal c-amber" data-focus="auto-caption" data-cat="creative" style="--i:4">
                 <a href="https://github.com/ilan-stack/caption-app" target="_blank" rel="noopener" class="mini-media framed" aria-label="Auto-Caption - view on GitHub">
                     <picture><source srcset="images/captionapp-preview.webp" type="image/webp"><img src="images/captionapp-preview.png" alt="Auto-Caption" loading="lazy" decoding="async"></picture>
                 </a>
@@ -508,7 +360,161 @@
                 </div>
             </div>
 
-            <div class="mini mini-wide reveal" style="--i:9" data-focus="this-site">
+            <div class="mini reveal c-coral" data-focus="inkforge" data-cat="creative" style="--i:5">
+                <a href="https://inkforge.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="InkForge - open the case study">
+                    <picture><source srcset="images/inkforge-preview.webp" type="image/webp"><img src="images/inkforge-preview.jpg" alt="InkForge" class="has-video" loading="lazy" decoding="async"></picture>
+                    <video data-src="videos/inkforge-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="https://inkforge.ilans.net/" target="_blank" rel="noopener">InkForge</a></h3>
+                    <p class="mini-desc">A full drawing app, built twice: native macOS in Swift, plus a cross-platform rebuild for Windows and Linux. Pressure brushes, layers, animation, and built-in AI.</p>
+                    <div class="mini-links">
+                        <a href="https://inkforge.ilans.net/" target="_blank" rel="noopener">Case study →</a>
+                        <a href="https://github.com/ilan-stack/InkForge" target="_blank" rel="noopener" class="case-link">GitHub →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-violet" data-focus="library" data-cat="agents" style="--i:0">
+                <a href="https://library-case.ilans.net/" target="_blank" rel="noopener" class="mini-media framed" aria-label="The Library Nobody Opened - open case study">
+                    <picture><source srcset="images/library-preview.webp" type="image/webp"><img src="images/library-preview.jpg" alt="Two landing pages built by two agents from the same prompt, side by side" loading="lazy" decoding="async"></picture>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="https://library-case.ilans.net/" target="_blank" rel="noopener">The Library Nobody Opened</a> <span class="chip">AI agents</span></h3>
+                    <p class="mini-desc">I built the shared asset library that is supposed to stop me rewriting the same code, and offered it to four fresh coding agents on tasks that matched it word for word. Zero pulls. A controlled test of pull versus push.</p>
+                    <div class="mini-links">
+                        <a href="https://ilans.net/writing/the-library-nobody-opened.html">Write-up →</a>
+                        <a href="https://library-case.ilans.net/" target="_blank" rel="noopener" class="case-link">Case study →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-teal" data-focus="stream-deck" data-cat="lab" style="--i:1">
+                <a href="writing/eight-keys-between-me-and-the-agents.html" class="mini-media framed" aria-label="Eight Keys for My Agents - read the write-up">
+                    <picture><source srcset="images/streamdeck-preview.webp" type="image/webp"><img src="images/streamdeck-preview.jpg" alt="A Stream Deck Neo on a desk with icon keys and a clock on its display" loading="lazy" decoding="async"></picture>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="writing/eight-keys-between-me-and-the-agents.html">Eight Keys for My Agents</a> <span class="chip">AI agents + hardware</span></h3>
+                    <p class="mini-desc">A Stream Deck with its software thrown out, wired straight into Claude Code. Agents ask permission on a physical key, show their progress, and pause or stop when I press. Plus voice commands and a page of every running session.</p>
+                    <div class="mini-links">
+                        <a href="writing/eight-keys-between-me-and-the-agents.html">Write-up →</a>
+                        <a href="https://github.com/ilan-stack/streamdeck-agents" target="_blank" rel="noopener" class="case-link">GitHub →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-teal" data-focus="tvbox" data-cat="agents" style="--i:2">
+                <a href="https://tvbox.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="The TV That Talks Back - read the case study">
+                    <picture><source srcset="images/tvbox-preview.webp" type="image/webp"><img src="images/tvbox-preview.jpg" alt="The TV That Talks Back - a spare TV box showing a wall dashboard and a voice AI, driven from a phone app" class="has-video" loading="lazy" decoding="async"></picture>
+                    <video data-src="videos/tvbox-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="https://tvbox.ilans.net/" target="_blank" rel="noopener">The TV That Talks Back</a> <span class="chip">Voice AI</span></h3>
+                    <p class="mini-desc">An old Xiaomi box became a wall dashboard, a home AI with a sense of humor that answers out loud, and a phone app that drives all of it - it reads my calendar and mail, and puts things on YouTube when I ask.</p>
+                    <div class="mini-links">
+                        <a href="https://tvbox.ilans.net/" target="_blank" rel="noopener">Case study →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-lime" data-focus="dnswatch" data-cat="agents" style="--i:3">
+                <a href="https://dnswatch.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="dnswatch - read the case study">
+                    <picture><source srcset="images/dnswatch-preview.webp" type="image/webp"><img src="images/dnswatch-preview.jpg" alt="dnswatch - a live list of every domain a household's devices contacted, with advertising and tracking domains struck through" loading="lazy" decoding="async"></picture>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="https://dnswatch.ilans.net/" target="_blank" rel="noopener">dnswatch</a> <span class="chip">Local AI</span></h3>
+                    <p class="mini-desc">A home resolver that logs every request and names the company behind it with a model on my own GPU. One model invented a company for six out of six names I had made up, so the interface marks every claim as verified fact or model guess.</p>
+                    <div class="mini-links">
+                        <a href="https://dnswatch.ilans.net/" target="_blank" rel="noopener">Case study →</a>
+                        <a href="https://dnswatch.ilans.net/simple" target="_blank" rel="noopener" class="case-link">Explained simply →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-lime" data-focus="roborock" data-cat="agents" style="--i:4">
+                <a href="https://roborock-case.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="Talking Vacuum - read the case study">
+                    <picture><source srcset="images/roborock-preview.webp" type="image/webp"><img src="images/roborock-preview.jpg" alt="Talking Vacuum - a dashboard for a Roborock with its live floor plan" class="has-video" loading="lazy" decoding="async"></picture>
+                    <video data-src="videos/roborock-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="https://roborock-case.ilans.net/" target="_blank" rel="noopener">Talking Vacuum</a> <span class="chip">AI + IoT</span></h3>
+                    <p class="mini-desc">I told my Roborock "there's dirt near the left window, by the carpet" - it worked out which spot that was, cleaned it, and came home. A model reads the robot's real floor plan and turns one sentence, in Hebrew or English, into one action.</p>
+                    <div class="mini-links">
+                        <a href="https://roborock-case.ilans.net/" target="_blank" rel="noopener">Case study →</a>
+                        <a href="https://github.com/ilan-stack/roborock-ai-dashboard" target="_blank" rel="noopener" class="case-link">GitHub →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-teal" data-focus="medical-3d" data-cat="products" style="--i:5">
+                <a href="https://3dmedical.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="3D Medical Devices - open the full story">
+                    <picture><source srcset="images/medical3d-preview.webp?v=4" type="image/webp"><img src="images/medical3d-preview.jpg?v=4" alt="Patient wearing a custom 3D-printed radiotherapy immobilization mask" loading="lazy" decoding="async"></picture>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="https://3dmedical.ilans.net/" target="_blank" rel="noopener">3D Medical Devices</a> <span class="chip">Used on real patients</span></h3>
+                    <p class="mini-desc">Custom 3D-printed devices, immobilization masks, splints, and surgical planning models - designed with surgeons and used on real patients across five departments at Rabin Medical Center.</p>
+                    <div class="mini-links">
+                        <a href="https://3dmedical.ilans.net/" target="_blank" rel="noopener">Full story →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-coral" data-focus="window-layouts" data-cat="products" style="--i:0">
+                <a href="https://layouts.ilans.net/" target="_blank" rel="noopener" class="mini-media framed" aria-label="Window Layouts - open the site">
+                    <div class="wl-demo" id="wlDemo" aria-hidden="true"></div>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="https://layouts.ilans.net/" target="_blank" rel="noopener">Window Layouts</a></h3>
+                    <p class="mini-desc">A free macOS menubar app that snaps your open windows into place. It picks the grid from how many windows are open and the shape of your screen.</p>
+                    <div class="mini-links">
+                        <a href="https://layouts.ilans.net/" target="_blank" rel="noopener">Site →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-coral" data-focus="cubelets" data-cat="products" style="--i:1">
+                <a href="https://cubelets.vercel.app/" target="_blank" rel="noopener" class="mini-media" aria-label="Cubelets - play">
+                    <picture><source srcset="images/cubelets-preview.webp" type="image/webp"><img src="images/cubelets-preview.png" alt="Cubelets" loading="lazy" decoding="async"></picture>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="https://cubelets.vercel.app/" target="_blank" rel="noopener">Cubelets</a> <span class="chip violet">Playable</span></h3>
+                    <p class="mini-desc">A cozy voxel merge-puzzle PWA - game design, art direction, and code, end-to-end.</p>
+                    <div class="mini-links">
+                        <a href="https://cubelets.vercel.app/" target="_blank" rel="noopener">Play →</a>
+                        <a href="https://cubelets.ilans.net/" target="_blank" rel="noopener" class="case-link">Case study →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-teal" data-focus="pulse" data-cat="lab" style="--i:2">
+                <a href="https://pulse.ilans.net/" target="_blank" rel="noopener" class="mini-media" aria-label="House Pulse - open the live demo and case study">
+                    <picture><source srcset="images/pulse-preview.webp?v=3" type="image/webp"><img src="images/pulse-preview.jpg?v=3" alt="House Pulse - a 3D galaxy of a network's internet traffic, with the router at the core and a phone remote beside it" class="has-video" loading="lazy" decoding="async"></picture>
+                    <video data-src="videos/pulse-preview.mp4?v=3" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="https://pulse.ilans.net/" target="_blank" rel="noopener">House Pulse</a> <span class="chip">Live demo</span></h3>
+                    <p class="mini-desc">A router that sees every request on the network, and a real-time 3D view that draws each one as a flight of light, with ads and trackers bursting red. Runs full-screen on a Raspberry Pi 5; a phone app picks what it shows.</p>
+                    <div class="mini-links">
+                        <a href="https://pulse.ilans.net/" target="_blank" rel="noopener">Live demo →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-amber" data-focus="lab" data-cat="lab" style="--i:3">
+                <a href="lab/" class="mini-media" aria-label="The lab, up close - open the 3D tour">
+                    <picture><source srcset="images/lab-preview.webp?v=2" type="image/webp"><img src="images/lab-preview.jpg?v=2" alt="The lab, up close - a laptop, keyboard and mouse lit in the dark, the first stop of a 3D tour through a home lab" class="has-video" loading="lazy" decoding="async"></picture>
+                    <video data-src="videos/lab-preview.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="lab/">The lab, up close</a> <span class="chip">three.js</span></h3>
+                    <p class="mini-desc">Every device that runs my house, rebuilt in 3D and lined up on one scroll - most of the models are my own. Scroll, or click a device, and the camera flies on to the next one.</p>
+                    <div class="mini-links">
+                        <a href="lab/">Open the lab →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini mini-wide reveal" data-focus="this-site">
                 <img src="images/ai-avatar.svg?v=4" alt="" class="mini-wide-avatar" loading="lazy" decoding="async">
                 <div class="mini-wide-body">
                     <h3 class="mini-title">This website <span class="chip violet">Meta</span></h3>
@@ -521,6 +527,7 @@
             </div>
 
         </div>
+        <button type="button" class="more-toggle" id="moreToggle">Show all 16 projects ↓</button>
         <p class="more-gh">See more on <a href="https://github.com/ilan-stack?tab=repositories" target="_blank" rel="noopener">GitHub</a></p>
 
         <div class="cta-band reveal">
@@ -680,15 +687,8 @@
             <div class="contact-links">
                 <a href="mailto:ilan@ilans.net?subject=Hello%20from%20ilans.net" class="btn btn-primary">ilan@ilans.net</a>
                 <a href="https://wa.me/972552930661?text=Hi%2C%20I%20came%20from%20ilans.net" class="btn btn-outline" target="_blank" rel="noopener" title="My AI assistant answers right away and passes your message to me"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:-2px;margin-inline-end:6px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp my AI assistant</a>
-                <a href="https://www.linkedin.com/in/ilan-lenzner-395ba64/" class="btn btn-outline" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="https://github.com/ilan-stack" class="btn btn-outline" target="_blank" rel="noopener">GitHub</a>
-                <a href="cv/" class="btn btn-outline">CV</a>
-                <a href="ilan-lenzner-profile.pdf" class="btn btn-outline" target="_blank" rel="noopener">Profile</a>
             </div>
-            <a href="https://t.me/ilanzner" target="_blank" rel="noopener" class="cta-availability">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                @ilanzner · fastest way to reach me
-            </a>
+            <p class="contact-minor">Also: <a href="https://t.me/ilanzner" target="_blank" rel="noopener">Telegram @ilanzner</a> · <a href="https://www.linkedin.com/in/ilan-lenzner-395ba64/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/ilan-stack" target="_blank" rel="noopener">GitHub</a> · <a href="cv/">CV &amp; PDFs</a></p>
             <p class="contact-note">A two-line email is enough. Tell me what you're building. Or WhatsApp my AI assistant: it answers right away, even at night, and passes your message to me. It is one of the agents I build.</p>
         </div>
     </div>
@@ -718,7 +718,7 @@
     </div>
 </div>
 
-<script src="main.js?v=49" defer></script>
+<script src="main.js?v=50" defer></script>
 <script src="intro.js?v=5" defer></script>
 <script src="agent.js?v=41" defer></script>
 <script src="js/pen-transition.js?v=4" defer></script>

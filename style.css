@@ -589,6 +589,68 @@ html[data-theme="light"] .c-coral  { --c:#be123c; }
 .mini-links a.case-link { color: var(--ink-dim); font-weight: 500; }
 .mini-links a.case-link:hover { color: var(--ink-muted); }
 
+/* Filter bar + phone collapse for More projects */
+.more-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+.more-filter button {
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--ink-muted); background: none;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 14px; min-height: 36px; cursor: pointer;
+    transition: color .2s, border-color .2s, background .2s;
+}
+.more-filter button:hover { color: var(--ink); border-color: var(--line-strong); }
+.more-filter button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+.more-filter .n { font-family: var(--mono); font-size: 10.5px; opacity: .65; margin-inline-start: 2px; }
+.mini[hidden] { display: none; }
+.more-toggle {
+    display: none; margin: 18px auto 0;
+    font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink);
+    background: var(--bg-card); border: 1px solid var(--line-strong); border-radius: 999px;
+    padding: 12px 22px; min-height: 44px; cursor: pointer;
+}
+@media (max-width: 640px) {
+    .mini-grid.collapsed > .mini[data-cat]:nth-child(n+7) { display: none; }
+    .mini-grid.collapsed ~ .more-toggle { display: block; }
+    .more-filter { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scrollbar-width: none; }
+    .more-filter button { flex: none; }
+}
+
+/* Playtika card: internal tools, so the media is a drawn diagram of the portal, not a screenshot */
+.case-media.portal {
+    aspect-ratio: auto;   /* a drawn diagram, not a cropped picture: let it be as tall as its tiles */
+    display: flex; flex-direction: column;
+    padding: 18px 18px 14px;
+    background:
+        radial-gradient(ellipse 80% 70% at 50% 0%, color-mix(in srgb, var(--c) 10%, transparent) 0%, transparent 70%),
+        var(--bg-elev);
+}
+.portal-bar {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-dim); margin-bottom: 14px;
+}
+.portal-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
+.portal-bar span { margin-inline-start: 8px; }
+.portal-grid {
+    list-style: none; margin: 0; padding: 0; flex: 1;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+}
+.portal-grid li {
+    display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+    padding: 12px; border-radius: 10px;
+    background: var(--bg-card); border: 1px solid var(--line);
+    border-top: 2px solid color-mix(in srgb, var(--c) 70%, transparent);
+}
+.portal-grid li.own { border-top-color: var(--accent); }
+.portal-grid b { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.portal-grid span { font-size: 11px; line-height: 1.4; color: var(--ink-muted); }
+.portal-foot { margin: 12px 0 0; font-family: var(--mono); font-size: 10px; letter-spacing: .05em; color: var(--ink-dim); }
+@media (max-width: 640px) {
+    .case-media.portal { padding: 14px; }
+    .portal-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .portal-grid li { padding: 10px; }
+}
+
 /* Meta card: the site itself as a project */
 .mini-wide {
     grid-column: 1 / -1;
@@ -869,6 +931,9 @@ html[data-theme="light"] .mini-ask-ai:hover { background: #000; }
     line-height: 1.75;
 }
 .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.contact-minor { margin-top: 22px; font-size: 13.5px; color: var(--ink-dim); }
+.contact-minor a { color: var(--ink-muted); font-weight: 600; }
+.contact-minor a:hover { color: var(--ink); }
 .cta-availability {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--mono);
