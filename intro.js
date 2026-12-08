@@ -798,9 +798,10 @@ let skipped = false;
 function skip() {
   if (done || intro.classList.contains('gone')) return;
   if (!skipped) { skipped = true; if (typeof trackEvent === 'function') trackEvent('intro-skip'); }
-  // jump to the pen's flight home, so a skip still lands on the name and the squiggle, quickly
-  const now = performance.now(), jump = T.flyStart + 0.6;
-  if ((now - start) / 1000 < jump) start = now - jump * 1000;
+  // a skip means "show me the site": fade out in 150ms, no waiting for the pen's flight
+  intro.style.transition = 'opacity .15s ease';
+  finish();
+  setTimeout(teardown, 180);
 }
 function onKey(e) { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') skip(); }
 intro.querySelector('.intro-skip').addEventListener('click', e => { e.stopPropagation(); skip(); });
@@ -811,7 +812,7 @@ addEventListener('touchmove', skip, { passive: true });
 // if the tab is hidden mid-intro, don't make the visitor sit through it later
 document.addEventListener('visibilitychange', () => { if (document.hidden && !done) { finish(); setTimeout(teardown, 950); } });
 
-try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+try { localStorage.setItem('introSeen', '1'); } catch (e) {}   // once per visitor, not per tab
 if (typeof trackEvent === 'function') trackEvent('intro-start');
 Promise.all([
   document.fonts.load("400 40px 'Instrument Serif'"), document.fonts.load("italic 400 40px 'Instrument Serif'"),
