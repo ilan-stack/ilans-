@@ -133,7 +133,7 @@
     <link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="style.css?v=64">
+    <link rel="stylesheet" href="style.css?v=66">
 <!-- page transitions (js/pen-transition.js): cover the page before first paint when arriving from a transition -->
 <style>html.pen-arrive body::after{content:"";position:fixed;inset:0;z-index:2147483647;background:var(--bg,#0b0b0d);opacity:1;pointer-events:none}</style>
 <script>(function(){try{var d=document.documentElement,s=sessionStorage,a=+s.getItem('penArrive')||0,b=+s.getItem('penSoft')||0,n=Date.now();s.removeItem('penArrive');s.removeItem('penSoft');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(a&&n-a<5000)d.classList.add('pen-arrive');else if(b&&n-b<5000)d.classList.add('pen-arrive','pen-soft');else return;setTimeout(function(){d.classList.remove('pen-arrive','pen-soft')},3000);}catch(e){}})();</script>
@@ -224,7 +224,7 @@
                     <li class="own"><b>AI Studio</b><span>on-prem ComfyUI studio · my own tool</span></li>
                     <li class="own"><b>Animation tool</b><span>video in, game-ready frames out · my own tool</span></li>
                 </ul>
-                <p class="portal-foot" aria-hidden="true">on-prem · studio assets never leave the building</p>
+                <p class="portal-foot" aria-hidden="true"><span class="k">built for the studio</span><span class="k k-own">my own tools</span><span class="k-env">on-prem · assets never leave the building</span></p>
             </div>
             <div class="case-body">
                 <p class="case-kicker">Internal AI tools · Mobile game studio · On-prem <span class="badge">● 2026 - present</span></p>
