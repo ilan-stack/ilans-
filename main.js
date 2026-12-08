@@ -209,46 +209,6 @@ document.querySelectorAll('.case, .mini').forEach(function(card) {
     }
 })();
 
-/* ── Animated stat counters (serif numerals) ── */
-(function() {
-    var statEls = document.querySelectorAll('.stat-number');
-    statEls.forEach(function(el) {
-        var text = el.textContent.trim();
-        var match = text.match(/^(\d+)(.*)$/);
-        if (!match) return;
-        el._countTarget = parseInt(match[1]);
-        el._countSuffix = match[2];
-    });
-
-    function animateCounter(el) {
-        var target = el._countTarget;
-        var suffix = el._countSuffix;
-        if (REDUCED) { el.textContent = target + suffix; return; }
-        var duration = 1400;
-        var start = performance.now();
-        requestAnimationFrame(function step(now) {
-            var t = Math.min((now - start) / duration, 1);
-            var eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = Math.round(eased * target) + suffix;
-            if (t < 1) requestAnimationFrame(step);
-        });
-    }
-
-    if (!('IntersectionObserver' in window)) return;
-    var statObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                animateCounter(entry.target);
-                statObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.3 });
-
-    statEls.forEach(function(el) {
-        if (el._countTarget !== undefined) statObserver.observe(el);
-    });
-})();
-
 /* ── Engagement tracking: count contact-intent clicks in GoatCounter ── */
 function trackEvent(path) {
     if (window.goatcounter && window.goatcounter.count) {
@@ -1382,8 +1342,7 @@ try {
         };
         // the first face is the real number, not whatever the count-up shows right now
         var num = st.querySelector('.stat-number'), label = st.querySelector('.stat-label');
-        var first = num._target != null ? num._target + num._suffix
-                  : num._countTarget != null ? num._countTarget + num._countSuffix : num.textContent;
+        var first = num._target != null ? num._target + num._suffix : num.textContent;
         var faces = [html(first, label.textContent)].concat(JSON.parse(st.getAttribute('data-faces')).map(function (f) {
             return html(f[0], f[1]);
         }));

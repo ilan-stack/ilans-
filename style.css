@@ -1817,6 +1817,12 @@ html[data-theme="light"] ::selection { background: var(--accent); color: #faf9f7
 @media (max-width: 640px) {
     .nav-right { gap: 8px; }
     .sound-toggle, .theme-toggle { width: 32px; }
+    /* Bigger touch area (~40x44) without changing how the buttons look or the nav width */
+    .sound-toggle, .theme-toggle, .nav-burger { position: relative; }
+    .sound-toggle::after, .theme-toggle::after, .nav-burger::after {
+        content: ''; position: absolute; inset: -5px -4px;
+    }
+    .nav-burger::after { inset: -10px -9px -10px -4px; }
 }
 
 /* AI Ilan's soundtrack button ([[music]] marker) */
