@@ -202,19 +202,20 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline; }
 .sound-toggle.armed { border-style: dashed; }
 
 /* ── HERO ── */
+/* Hero ends where its content ends, so the Work heading peeks above the fold (no scroll pill) */
 .hero {
-    min-height: 100svh;
     display: flex; align-items: center;
     position: relative; overflow: hidden;
-    padding-top: 70px;
+    padding: 150px 0 24px;
 }
 .hero-bg {
     position: absolute; inset: 0;
     background: radial-gradient(ellipse 75% 55% at 50% -15%, rgba(138,123,255,0.10) 0%, transparent 62%);
 }
-/* padding-bottom reserves the scroll-hint's zone (pill ~36px + bottom 30px + air) */
-.hero-content { position: relative; z-index: 1; max-width: 840px; padding-bottom: 130px; }
-@media (max-height: 740px) { .scroll-hint { display: none; } }
+.hero-content { position: relative; z-index: 1; max-width: 840px; }
+/* .hero is flex, so its .container shrank to the 840px content and centred itself -
+   the hero sat indented from every section below. Full width = same left edge as Work. */
+.hero > .container { width: 100%; }
 /* Soft scrim so hero copy stays legible over the particle field */
 .hero-content::before {
     content: '';
@@ -394,7 +395,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline; }
 
 /* ── SECTIONS ── */
 section { padding: 130px 0; }
-#work { padding-top: 110px; }
+#work { padding-top: 56px; }
+/* Hairline between the hero and the work, on the same column as the content */
+#work > .container::before { content: ''; display: block; height: 1px; background: var(--line-strong); margin-bottom: 72px; }
 
 /* ── FEATURED CASES ── */
 .case {
@@ -1487,9 +1490,6 @@ html[data-theme="light"] .agent-spotlight { animation: agentSpotlightLight 2.8s 
     .container { padding: 0 20px; }
     .hero h1 { letter-spacing: -0.02em; }
     .hero-desc { font-size: 15.5px; }
-    /* Reserve room below the hero content so the absolutely-positioned
-       scroll hint never collides with the proof strip on tall content */
-    .hero-content { padding-bottom: 130px; }
     .mini-grid { grid-template-columns: 1fr; }
     .about-photo-grid { grid-template-columns: minmax(0, 1fr); }
     .about-portrait { max-width: 220px; }
