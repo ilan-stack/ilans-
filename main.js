@@ -1051,7 +1051,7 @@ function trackEvent(path) {
         { l: 'Experience',           k: 'Section', go: function() { jump('#experience'); } },
         { l: 'Contact',              k: 'Section', go: function() { jump('#contact'); } },
         { l: 'Lens',                 k: 'Project', go: function() { focusCard('lens'); } },
-        { l: 'TaperSafe',            k: 'Project', go: function() { focusCard('tapersafe'); } },
+        { l: 'Downshift',            k: 'Project', a: 'tapersafe medication tapering', go: function() { focusCard('tapersafe'); } },
         { l: 'After Effects Hub',    k: 'Project', go: function() { focusCard('ae-hub'); } },
         { l: '3D Medical Devices',   k: 'Project', go: function() { focusCard('medical-3d'); } },
         { l: 'InkForge',             k: 'Project', go: function() { focusCard('inkforge'); } },
@@ -1064,6 +1064,10 @@ function trackEvent(path) {
         { l: 'Play / pause soundtrack', k: 'Action', go: function() { var b = document.getElementById('soundToggle'); if (b) b.click(); } },
         { l: 'Email me',             k: 'Action',  go: function() { var a = document.querySelector('.nav-cta'); if (a) a.click(); } },
         { l: 'Open CV',              k: 'Action',  go: function() { window.location.href = 'cv/'; } },
+        { l: 'Services',             k: 'Page',    go: function() { window.location.href = 'services/'; } },
+        { l: 'Writing',              k: 'Page',    go: function() { window.location.href = 'writing/'; } },
+        { l: 'Try it live',          k: 'Page',    a: 'demos', go: function() { window.location.href = 'try/'; } },
+        { l: 'Roles',                k: 'Page',    a: 'creative technologist design engineer', go: function() { window.location.href = 'roles/'; } },
         { l: 'Download profile',     k: 'Action',  go: function() { window.open('ilan-lenzner-profile.pdf', '_blank', 'noopener'); } },
         { l: 'Ask my AI',            k: 'Action',  go: function() { var b = document.querySelector('.agent-launcher'); if (b) b.click(); } },
         { l: 'GitHub',               k: 'Action',  go: function() { window.open('https://github.com/ilan-stack', '_blank', 'noopener'); } },
@@ -1114,7 +1118,7 @@ function trackEvent(path) {
     function filter() {
         var q = input.value.trim().toLowerCase();
         filtered = q ? ITEMS.filter(function(it) {
-            return (it.l + ' ' + it.k).toLowerCase().indexOf(q) !== -1;
+            return (it.l + ' ' + it.k + ' ' + (it.a || '')).toLowerCase().indexOf(q) !== -1;
         }) : ITEMS;
         sel = 0;
         render();

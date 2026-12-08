@@ -53,3 +53,10 @@
     });
   }
 })();
+
+/* analytics: one shared file for every page but the homepage */
+(function () {
+  var s = document.createElement('script');
+  s.src = '/js/track.js?v=1'; s.async = true;
+  document.head.appendChild(s);
+})();

@@ -30,7 +30,7 @@
    ============================================================ */
 html[data-theme="light"]{
   --bg:#faf9f7; --bg-elev:#f1f0ed; --bg-card:#f4f3f0; --bg-card-hi:#efeeea;
-  --ink:#17171c; --ink-muted:#54545e; --ink-dim:#7c7c86;
+  --ink:#17171c; --ink-muted:#54545e; --ink-dim:#6b6b75;
   --accent:#5b4de0; --accent-ink:#4d3ed1; --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
   --line:#e7e5e0; --line-strong:#d6d4cd;
   --ink-strong:#000;

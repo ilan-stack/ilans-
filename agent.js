@@ -25,7 +25,8 @@
             leadSent: 'Got it - passed straight to the real Ilan. He usually replies fast.',
             leadError: "That didn't go through - try again or just email ilan@ilans.net.",
             musicPlay: 'Play the soundtrack',
-            musicPause: 'Pause the soundtrack'
+            musicPause: 'Pause the soundtrack',
+            privacy: "Answers come from Claude (Anthropic). Please don't paste anything confidential."
         },
         he: {
             greeting: "היי - אני AI אילן, התאום הדיגיטלי של אילן האמיתי. שאלו אותי כל דבר על העבודה שלו, הפרויקטים, או אם הוא האדם שאתם מחפשים. אני יודע רק דברים אמיתיים עליו - לכל השאר יש ilan@ilans.net.",
@@ -41,7 +42,8 @@
             leadSent: 'נשלח לאילן האמיתי - הוא בדרך כלל עונה מהר.',
             leadError: 'משהו השתבש - נסו שוב או כתבו ל-ilan@ilans.net.',
             musicPlay: 'הפעילו את הסאונדטרק',
-            musicPause: 'עצרו את הסאונדטרק'
+            musicPause: 'עצרו את הסאונדטרק',
+            privacy: 'התשובות מגיעות מ-Claude של Anthropic. אל תדביקו כאן מידע חסוי.'
         }
     };
     // Default to Hebrew only if the visitor's browser is Hebrew; the toggle
@@ -177,7 +179,8 @@
             '<button class="agent-send" type="submit" aria-label="Send message">' +
                 '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="20" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>' +
             '</button>' +
-        '</form>';
+        '</form>' +
+        '<p class="agent-privacy"></p>';
 
     document.body.appendChild(launcher);
     document.body.appendChild(panel);
@@ -211,6 +214,8 @@
     function applyLang() {
         inputEl.placeholder = COPY[uiLang].placeholder;
         inputEl.dir = uiLang === 'he' ? 'rtl' : 'ltr';
+        var privEl = panel.querySelector('.agent-privacy');
+        if (privEl) { privEl.textContent = COPY[uiLang].privacy; privEl.dir = uiLang === 'he' ? 'rtl' : 'ltr'; }
         subEl.innerHTML = COPY[uiLang].sub + '<a href="mailto:ilan@ilans.net">' + COPY[uiLang].emailReal + '</a>';
         langBtn.textContent = uiLang === 'he' ? 'EN' : 'עב';
         langBtn.setAttribute('aria-label', uiLang === 'he' ? 'Switch to English' : 'עבור לעברית / Switch to Hebrew');
@@ -589,6 +594,15 @@
         inputEl.focus();
     }
     function closePanel() {
+        // Closing must silence everything: a mic still listening would send a late
+        // transcript, and a reply still streaming would start reading aloud.
+        if (recognition) {
+            recognition.onresult = recognition.onend = recognition.onerror = null;
+            try { recognition.abort(); } catch (e) {}
+        }
+        if (listening) stopListening();
+        voiceMode = false;
+        tts.stop();
         panel.hidden = true;
         launcher.classList.remove('panel-open');
         launcher.removeAttribute('tabindex');
@@ -713,7 +727,7 @@
                     if (/\[\[lead\]\]/.test(answer)) showLeadForm();
                     if (/\[\[music\]\]/.test(answer)) showMusicButton();
                     var speakBtn = attachSpeaker(aiEl, answer);
-                    if (voiceMode && speakBtn) {
+                    if (voiceMode && speakBtn && !panel.hidden) {
                         var pp = parseFocusParts(answer);
                         if (pp.hasKey) tts.speakParts(pp.parts, speakBtn, spotlight);
                         else tts.speak(clean, speakBtn);

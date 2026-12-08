@@ -1290,6 +1290,11 @@ html[data-theme="light"] .agent-lead-send:hover { background: #000; }
     border-top: 1px solid var(--line);
     flex-shrink: 0;
 }
+.agent-privacy {
+    margin: -4px 0 0; padding: 0 16px 10px;
+    font-size: 11px; line-height: 1.4; color: var(--ink-dim);
+    flex-shrink: 0;
+}
 .agent-mic {
     width: 36px; height: 36px;
     border-radius: 50%;
@@ -1462,7 +1467,7 @@ html[data-theme="light"] {
     --bg-card: #f4f3f0;
     --ink: #17171c;
     --ink-muted: #54545e;
-    --ink-dim: #7c7c86;
+    --ink-dim: #6b6b75;   /* 4.6-5.0:1 on every light surface (was #7c7c86, 3.6-3.9:1) */
     --accent: #5b4de0;
     --accent-ink: #4d3ed1;
     --ok: #15803d;
@@ -1616,6 +1621,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 }
 .cmdk-hint kbd { font: inherit; }
 .cmdk-hint:hover { color: var(--ink); border-color: var(--line-strong); }
+html[data-theme="light"] .cmdk-hint { border-color: var(--line-strong); }
 @media (max-width: 900px), (hover: none) { .cmdk-hint { display: none; } }
 
 /* ── Command palette ── */
