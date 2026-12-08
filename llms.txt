@@ -31,7 +31,7 @@ Works in Hebrew and English, in Tel Aviv or remote. Contact: ilan@ilans.net.
 - [Lens](https://lens.ilans.net/): a free, non-profit reading and writing tool for people with dyslexia; web app, Chrome extension and Android, in four languages.
 - [Downshift](https://tapersafe.ilans.net/): a medication-tapering app on the App Store, 100% on-device.
 - [After Effects Hub](https://ae-hub.ilans.net/): ten AI modules inside After Effects.
-- [The AI Studio experiment](https://ai-studio.ilans.net/): a $500 PC turned headless GPU server running 25+ open models through one web app.
+- [The AI Studio experiment](https://studio.ilans.net/): a $500 PC turned headless GPU server running 25+ open models through one web app.
 - [dnswatch](https://dnswatch.ilans.net/): a home DNS resolver that names the company behind every request with a local model, and marks each answer as verified fact or model guess.
 - [The lab, up close](https://ilans.net/lab/): every device in his home lab rebuilt in 3D (three.js, Blender, OpenSCAD) and toured on one scroll, each with what he built on it.
 - [Sprite Studio](https://sprite-studio.ilans.net/): video-to-spritesheet pipeline with AI grid detection.
