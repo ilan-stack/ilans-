@@ -22,6 +22,7 @@
 
     var cur = { x: 0, y: 0 }, vel = { x: 0, y: 0 }, tgt = { x: 0, y: 0 };
     var lastT = 0, lastMove = -1e9, blinkAt = -1, nextBlink = 0, idleNext = 0, raf = 0;
+    var ptr = null, lastScroll = -1e9;                 // last cursor position; when the page last scrolled
 
     function load() {
         if (started) return; started = true;
@@ -51,6 +52,7 @@
         pic.style.display = 'none';
         nextBlink = performance.now() + 1800;
         if (hasMouse) window.addEventListener('pointermove', onMove, { passive: true });
+        window.addEventListener('scroll', onScroll, { passive: true });
         document.addEventListener('visibilitychange', kick);
         new IntersectionObserver(function (es) { inView = es[0].isIntersecting; kick(); }).observe(canvas);
     }
@@ -59,7 +61,23 @@
         if (!raf && inView && !document.hidden) { lastT = 0; raf = requestAnimationFrame(tick); }
     }
 
-    function onMove(e) {
+    function onMove(e) { ptr = { x: e.clientX, y: e.clientY }; aim(); }
+
+    // scrolling moves the portrait under a still cursor, so re-aim at the cursor; on phones (no cursor)
+    // look toward the middle of the screen: up while the portrait sits low, down once it has risen past the middle
+    function onScroll() {
+        if (!inView) return;
+        if (hasMouse) { if (ptr) aim(); return; }
+        var r = canvas.getBoundingClientRect(), eye = r.top + r.height * 0.27;
+        tgt.y = clamp((innerHeight / 2 - eye) / (innerHeight * 0.45));
+        tgt.x = 0;
+        lastScroll = performance.now();
+        idleNext = lastScroll + 2000;                    // glances resume ~2 s after scrolling stops
+        kick();
+    }
+
+    function aim() {
+        var e = { clientX: ptr.x, clientY: ptr.y };
         var r = canvas.getBoundingClientRect();
         var cx = r.left + r.width / 2, cy = r.top + r.height * 0.27;   // about where the eyes are
         // each direction scales by the distance to that edge of the screen, so the full turn is reachable both ways
@@ -112,7 +130,7 @@
         raf = 0;
         if (!inView || document.hidden) return;
         if (!hasMouse) {                                    // phones: mostly looking at you, a glance now and then
-            if (now > idleNext) {
+            if (now > idleNext && now - lastScroll > 2000) {
                 var glance = Math.random() < 0.45;
                 tgt.x = glance ? (Math.random() * 2 - 1) * 0.7 : 0;
                 tgt.y = glance ? (Math.random() * 2 - 1) * 0.35 : 0;
