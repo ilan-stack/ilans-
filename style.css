@@ -764,6 +764,7 @@ html[data-theme="light"] .mini-ask-ai:hover { background: #000; }
     transition: filter 0.3s, clip-path 0.9s var(--ease-out) 0.15s;
 }
 .about-portrait:hover { filter: grayscale(0%); }
+canvas.about-portrait { display: block; height: auto; } /* living portrait (portrait-live.js) */
 .reveal.visible .about-portrait { clip-path: inset(0 0 0 0); }
 .about-bio p { margin-bottom: 18px; line-height: 1.8; font-size: 16px; color: var(--ink-muted); }
 .about-bio p:last-child { margin-bottom: 0; }
