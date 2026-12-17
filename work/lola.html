@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Lola: an AI that remembers you - Ilan Lenzner</title>
+  <meta name="description" content="Lola is a personal AI agent that lives in WhatsApp. She remembers your life, tidies her own memory every night, speaks first when it matters, and has a character of her own. Designed and built by Ilan Lenzner.">
+  <meta name="theme-color" content="#faf9f7">
+  <link rel="canonical" href="https://ilans.net/work/lola.html">
+  <meta property="og:title" content="Meet Lola: an AI that remembers you">
+  <meta property="og:description" content="A personal AI agent in WhatsApp with real memory, initiative and character. Designed and built by Ilan Lenzner.">
+  <meta property="og:url" content="https://ilans.net/work/lola.html">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1024 1024%22%3E%3Crect width=%221024%22 height=%221024%22 rx=%22225%22 fill=%22%235a3a24%22/%3E%3Cg transform=%22translate%28512 512%29 scale%285.2%29 translate%28-121 -101%29%22%3E%3Cpath d=%22M128 120 C138 120 150 118 162 112 C176 105 176 86.5 160 84 C148 82.5 145.6 74 136 62 C126.4 50 92 46 78 62 C66 75.7 64 100 70 122 C76 144 90 156 103 149 C115 142 108 116 100 98%22 fill=%22none%22 stroke=%22%23faf9f7%22 stroke-width=%2211%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css?v=1">
+  <style>@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('/fonts/inter-var.woff2') format('woff2'); }</style>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #faf9f7; --ink: #17171c; --ink-2: #54545e; --ink-3: #6b6b75; --line: #e7e5e0; --soft: #f1f0ed;
+  --serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; --peach: #ff9e7a; --violet: #8a7bff; --peach-ink: #c4562a; --violet-ink: #5b4de0;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; font-variant-numeric: tabular-nums;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --col: 640px; --wide: 1060px;
+  /* WhatsApp dark, used only inside the product shots */
+  --wa-bg: #efeae2; --wa-bar: #f0f2f5; --wa-in: #ffffff; --wa-out: #d9fdd3; --wa-ink: #111b21; --wa-dim: #667781; --wa-green: #00a884; --wa-blue: #53bdeb;
+  --warm: #ffae8a; --warm-ink: #ffc7ad;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: "ss01", "cv11"; }
+a { color: inherit; }
+img, video, audio { display: block; max-width: 100%; }
+button { font: inherit; }
+::selection { background: #e4defe; }
+:focus-visible { outline: 2px solid #0d0d0d; outline-offset: 3px; border-radius: 4px; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 50; background: rgba(250,249,247,.86); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); }
+.top__in { max-width: 1320px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+.top__logo { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; text-decoration: none; }
+.top__logo span { color: #ff8a5c; }
+.top__nav { display: flex; gap: 8px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 500; padding: 8px 15px; border-radius: 999px; text-decoration: none; background: var(--soft); color: var(--ink); border: none; cursor: pointer; transition: background .2s; }
+.pill:hover { background: #ebebeb; }
+.pill--dark { background: #0d0d0d; color: #fff; }
+.pill--dark:hover { background: #2a2a2a; }
+
+/* header */
+.head { text-align: center; padding: 72px 24px 48px; }
+.head__meta { font-size: 13px; color: var(--ink-3); display: flex; gap: 14px; justify-content: center; margin-bottom: 22px; }
+.head__meta b { color: var(--ink); font-weight: 500; }
+.head h1 { font-size: clamp(40px, 6.2vw, 64px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; max-width: 860px; margin: 0 auto 22px; }
+.head p { font-size: 17px; line-height: 1.6; color: var(--ink); max-width: 560px; margin: 0 auto 26px; }
+
+/* gradient stages for product shots */
+.stage { position: relative; overflow: hidden; border-radius: 6px; }
+
+.hero { width: min(var(--wide), calc(100% - 48px)); margin: 0 auto; padding: 64px 24px 0; min-height: 560px; display: grid; place-items: end center; }
+.hero__word { position: absolute; inset: 0; display: grid; place-items: center; font-size: clamp(64px, 12vw, 150px); font-weight: 500; letter-spacing: -0.05em; color: rgba(255,255,255,.72); pointer-events: none; user-select: none; padding-bottom: 120px; }
+
+.listen { width: min(var(--col), calc(100% - 48px)); margin: 18px auto 0; padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.listen a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; }
+.listen__btn { width: 26px; height: 26px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; }
+.listen__len { color: var(--ink-3); }
+.listen__note { margin-left: auto; color: var(--ink-3); font-size: 13px; }
+
+/* layout: sticky toc + article */
+.layout { position: relative; }
+.toc { position: absolute; left: 28px; top: 0; bottom: 0; width: 150px; }
+.toc ol { position: sticky; top: 92px; list-style: none; display: grid; gap: 10px; padding-top: 52px; }
+.toc a { font-size: 12.5px; line-height: 1.35; color: var(--ink-3); text-decoration: none; transition: color .2s; display: block; }
+.toc a:hover, .toc a.on { color: var(--ink); }
+@media (max-width: 1500px) { .toc { display: none; } }
+
+.col { width: min(var(--col), calc(100% - 48px)); margin: 0 auto; }
+.prose { padding-top: 48px; }
+.prose p { font-size: 17px; line-height: 1.65; margin-bottom: 20px; }
+.prose p.lead { font-size: 19px; line-height: 1.6; }
+.prose h2 { font-size: 30px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; margin: 72px 0 18px; scroll-margin-top: 90px; }
+.prose h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; margin: 44px 0 12px; }
+.prose strong { font-weight: 600; }
+.prose ul.dots { margin: 0 0 22px 20px; }
+.prose ul.dots li { font-size: 17px; line-height: 1.65; margin-bottom: 8px; }
+
+/* figures break out of the text column */
+.fig { --fw: min(var(--wide), calc(100vw - 48px)); width: var(--fw); margin: 36px 0 40px calc((100% - var(--fw)) / 2); }
+.fig--mid { --fw: min(840px, calc(100vw - 48px)); }
+.fig figcaption { font-size: 13px; color: var(--ink-3); line-height: 1.5; margin-top: 12px; max-width: var(--col); margin-left: auto; margin-right: auto; }
+.fig .stage { padding: 56px 40px; }
+
+/* rows list (title / text / link), hairlines */
+.rows { border-top: 1px solid var(--line); margin: 20px 0 32px; }
+.rows > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rows b { font-size: 15px; font-weight: 500; }
+.rows span { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+.rows--wide > div { grid-template-columns: 190px 1fr; }
+
+/* code-like blocks */
+.code { font-family: var(--sans); font-size: 14px; line-height: 1.9; background: var(--soft); border-radius: 6px; padding: 20px 22px; color: #3a3a3a; overflow-x: auto; margin: 8px 0 28px; }
+.code .c { color: var(--ink-3); } .code .add { color: #0a7d4b; } .code .mrg { color: #5a48d6; } .code .ask { color: #a35b00; } .code .no { color: #c2342b; } .code .h { color: #c65a2e; }
+
+.log > div { display: grid; grid-template-columns: 76px 1fr; gap: 0 14px; }
+.log > div > span:nth-child(n+3) { grid-column: 2; }
+.log--soul > div { grid-template-columns: 150px 1fr; }
+.log > div > span:only-child { grid-column: 1 / -1; }
+.code .add, .code .mrg, .code .ask, .code .no, .code .h { font-weight: 600; }
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); margin: 28px 0 36px; }
+.stats div { padding: 22px 12px 4px 0; }
+.stats b { display: block; font-size: 36px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 6px; }
+.stats span { font-size: 13px; color: var(--ink-2); line-height: 1.45; display: block; }
+
+/* end cta */
+.end { text-align: center; padding: 110px 24px 90px; }
+.end h2 { font-size: clamp(32px, 4.6vw, 48px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 16px; }
+.end p { font-size: 17px; color: var(--ink-2); max-width: 500px; margin: 0 auto 26px; line-height: 1.6; }
+.end .pill { margin: 0 4px; }
+.foot { border-top: 1px solid var(--line); }
+.foot__in { max-width: 1320px; margin: 0 auto; padding: 26px 24px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-3); }
+.foot a { text-decoration: none; }
+
+/* reveal */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+
+/* ===== WhatsApp product shots ===== */
+.wa-wall { background-color: var(--wa-bg); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%235a3a24' stroke-opacity='0.07' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 22h26a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H30l-8 7v-7h-4a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z'/%3E%3Cpath d='M118 18l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Cpath d='M74 70h18v10a9 9 0 0 1-18 0zM92 73h4a4 4 0 0 1 0 8h-3'/%3E%3Cpath d='M150 70l-20 8 8 3 3 8z'/%3E%3Cpath d='M28 118c0-6 9-9 12-2 3-7 12-4 12 2 0 7-12 14-12 14s-12-7-12-14z'/%3E%3Cpath d='M112 112v18a4 4 0 1 1-3-4M112 112l12-3v15a4 4 0 1 1-3-4'/%3E%3Cpath d='M70 150a8 8 0 0 1 15-3 6 6 0 0 1 3 11H72a6 6 0 0 1-2-8z'/%3E%3Ccircle cx='150' cy='150' r='9'/%3E%3Cpath d='M146 148h.1M154 148h.1M146 153a5 5 0 0 0 8 0'/%3E%3Cpath d='M160 30l6 6M166 30l-6 6M20 80l4 4M24 80l-4 4M90 20h.1M60 110h.1M140 110h.1'/%3E%3C/g%3E%3C/svg%3E"); background-size: 180px 180px; }
+.phone { position: relative; z-index: 1; width: 340px; max-width: 100%; border-radius: 40px 40px 0 0; padding: 11px 11px 0; background: #16181b; box-shadow: 0 40px 80px -30px rgba(40,20,10,.45); }
+.phone__screen { border-radius: 30px 30px 0 0; overflow: hidden; background: var(--wa-bg); display: flex; flex-direction: column; }
+.phone__bar { display: flex; align-items: center; gap: 8px; padding: 14px 12px 10px; background: var(--wa-bar); color: var(--wa-ink); }
+.phone__back { flex: none; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 30%, #ffd9c7, #ff9e7a 45%, #8a7bff 100%); }
+.phone__who { flex: 1; min-width: 0; }
+.phone__name { font-weight: 500; font-size: 15px; line-height: 1.2; }
+.phone__status { font-size: 12px; color: var(--wa-dim); }
+.phone__icons { display: flex; gap: 16px; padding-right: 4px; }
+.phone__body { padding: 14px 10px 10px; min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; }
+.wa-input { display: flex; gap: 6px; align-items: center; padding: 6px 8px 14px; background: var(--wa-bar); }
+.wa-input__field { flex: 1; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--wa-dim); border-radius: 999px; padding: 9px 12px; font-size: 14px; }
+.wa-input__field span { flex: 1; }
+.wa-input__mic { width: 40px; height: 40px; border-radius: 50%; background: var(--wa-green); color: #fff; display: grid; place-items: center; flex: none; }
+
+.chat { display: flex; flex-direction: column; gap: 6px; }
+.msg { position: relative; max-width: 86%; padding: 6px 9px 5px; border-radius: 9px; font-size: 14.2px; line-height: 1.42; color: var(--wa-ink); box-shadow: 0 1px .5px rgba(11,20,26,.13); text-align: left; }
+.msg--me { align-self: flex-end; background: var(--wa-out); border-top-right-radius: 0; margin-right: 7px; }
+.msg--her { align-self: flex-start; background: var(--wa-in); border-top-left-radius: 0; margin-left: 7px; }
+.msg--me::before, .msg--her::before { content: ''; position: absolute; top: 0; width: 8px; height: 13px; background: inherit; }
+.msg--me::before { right: -7px; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.msg--her::before { left: -7px; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.msg--her + .msg--her::before, .msg--me + .msg--me::before { display: none; }
+.msg--her + .msg--her { border-top-left-radius: 9px; }
+.msg--me + .msg--me { border-top-right-radius: 9px; }
+.msg time { display: flex; justify-content: flex-end; align-items: center; gap: 3px; font-size: 11px; color: var(--wa-dim); margin-top: 1px; }
+.msg--her time { color: var(--wa-dim); }
+.msg b { font-weight: 600; }
+.ticks { display: inline-block; width: 16px; height: 11px; background: var(--wa-blue); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 11'%3E%3Cpath d='M1 6l3 3 6-7M6 9l1 1 6-8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 11'%3E%3Cpath d='M1 6l3 3 6-7M6 9l1 1 6-8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+.msg--sys { align-self: center; max-width: 92%; background: #fff; color: var(--wa-dim); font-size: 12px; border-radius: 8px; padding: 5px 10px; margin: 6px 0; text-align: center; box-shadow: none; }
+.msg__btns { display: flex; flex-direction: column; margin: 8px -9px -5px; border-top: 1px solid rgba(17,27,33,.08); }
+.msg__btns span { text-align: center; color: #027eb5; padding: 9px 8px; font-size: 14px; font-weight: 500; }
+.msg__btns span + span { border-top: 1px solid rgba(17,27,33,.08); }
+.msg__btns span.on { background: rgba(2,126,181,.06); }
+.typing { align-self: flex-start; display: inline-flex; gap: 4px; padding: 11px 13px; border-radius: 9px; border-top-left-radius: 0; margin-left: 7px; background: var(--wa-in); }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--wa-dim); animation: blink 1.1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s } .typing i:nth-child(3) { animation-delay: .3s }
+@keyframes blink { 0%,80%,100% { opacity: .25 } 40% { opacity: 1 } }
+.js .chat[data-play] > .msg, .js .chat[data-play] > .typing { display: none; }
+.js .chat[data-play] > .shown { display: block; animation: pop .45s var(--ease) both; }
+.js .chat[data-play] > .typing.shown { display: inline-flex; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* chat windows inside stages */
+.win { border-radius: 14px; overflow: hidden; border: 1px solid rgba(90,58,36,.12); box-shadow: 0 30px 60px -28px rgba(60,40,20,.35); }
+.win__bar { background: var(--wa-bar); color: var(--wa-dim); font-size: 12px; padding: 11px 14px; display: flex; justify-content: space-between; }
+.win__bar b { color: var(--wa-ink); font-weight: 500; }
+.win .chat { padding: 16px 12px 18px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 860px; margin: 0 auto; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.trio .win__bar b { color: var(--peach-ink); }
+
+/* memory layers */
+.layers { max-width: 720px; margin: 0 auto; display: grid; gap: 10px; }
+.layer { display: grid; grid-template-columns: 38px 1fr auto; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 12px; background: rgba(255,255,255,.72); backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+.layer i { font-style: normal; font-size: 12px; color: #c65a2e; font-family: var(--mono); }
+.layer h4 { font-size: 15px; font-weight: 600; }
+.layer p { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+.layer small { font-size: 11.5px; color: var(--ink-2); background: rgba(0,0,0,.05); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.layer:nth-child(1) { margin-right: 0; } .layer:nth-child(2) { margin-right: 24px; } .layer:nth-child(3) { margin-right: 48px; } .layer:nth-child(4) { margin-right: 72px; }
+
+/* the day: one long chat */
+.day { max-width: 460px; margin: 0 auto; }
+
+/* call story */
+.story { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr); gap: 18px; align-items: start; }
+.story__k { font-size: 12px; color: var(--ink-2); margin-bottom: 10px; font-weight: 500; }
+.story__k span { color: #c65a2e; margin-right: 6px; }
+.story .win .chat { min-height: 430px; justify-content: flex-end; }
+.msg--voice { display: grid !important; grid-template-columns: 26px 1fr auto; align-items: center; gap: 6px 8px; min-width: 200px; }
+.vn__play { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+.vn__wave { height: 22px; display: flex; align-items: center; gap: 2px; }
+.vn__wave i { flex: 1; background: rgba(17,27,33,.35); border-radius: 2px; }
+.vn__len { font-size: 11px; color: var(--wa-dim); }
+.vn__text { grid-column: 1 / -1; font-size: 12.5px; color: #3b4a54; font-style: italic; border-top: 1px solid rgba(17,27,33,.1); padding-top: 6px; }
+.msg--voice time { grid-column: 1 / -1; }
+.callcard { border-radius: 18px; background: #121317; color: #ededea; padding: 20px 18px 16px; box-shadow: 0 30px 60px -28px rgba(30,20,40,.5); }
+.callcard__top { display: flex; align-items: center; gap: 12px; }
+.callcard__avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #2a3942; color: #e9edef; font-weight: 600; }
+.callcard__top > div:nth-child(2) { flex: 1; }
+.callcard__name { font-weight: 600; font-size: 16px; color: #fff; }
+.callcard__state { font-size: 12px; color: var(--wa-green); }
+.callcard__badge { font-size: 11px; color: var(--warm-ink); border: 1px solid rgba(255,174,138,.35); border-radius: 999px; padding: 4px 9px; }
+.callcard__sub { min-height: 120px; margin: 18px 0 14px; padding: 16px; border-radius: 12px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.callcard__who { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8b8b93; }
+.callcard__who.is-lola { color: var(--warm-ink); }
+#subText { font-size: 17px; line-height: 1.45; color: #fff; }
+.callcard__ctrl { display: flex; align-items: center; gap: 12px; }
+.callcard__play { width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--warm); color: #1a1210; display: grid; place-items: center; cursor: pointer; flex: none; transition: transform .2s var(--ease); }
+.callcard__play:hover { transform: scale(1.06); }
+.callcard__play .i-pause, .callcard.is-playing .callcard__play .i-play { display: none; }
+.callcard.is-playing .callcard__play .i-pause { display: block; }
+.callcard__bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,.1); cursor: pointer; position: relative; overflow: hidden; }
+.callcard__bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--warm), #8a7bff); border-radius: inherit; }
+.callcard__time { font-size: 12px; color: #8b8b93; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; }
+.transcript { position: relative; list-style: none; margin-top: 16px; max-height: 210px; overflow-y: auto; display: grid; gap: 2px; padding-right: 4px; }
+.transcript li { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 7px 8px; border-radius: 8px; font-size: 13px; line-height: 1.45; color: #8b8b93; cursor: pointer; transition: background .2s, color .2s; }
+.transcript li b { font-size: 10.5px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
+.transcript li.lola b { color: var(--warm-ink); }
+.transcript li:hover { background: rgba(255,255,255,.04); }
+.transcript li.now { background: rgba(255,174,138,.1); color: #ededea; }
+
+
+
+/* ===== our stage: dot-grid paper, Lola's orb, faint memory log ===== */
+.stage { --orb: 380px; background-color: #f2eee8; background-image: radial-gradient(circle, rgba(90,58,36,.16) 1px, transparent 1.3px); background-size: 18px 18px; background-position: 9px 9px; border: 1px solid #e6e0d7; isolation: isolate; }
+.stage > * { position: relative; z-index: 2; }
+.stage::before { content: ''; position: absolute; z-index: 0; width: var(--orb); height: var(--orb);
+  background: linear-gradient(135deg, #d4a373 0%, #b07a4f 35%, #7a4e30 70%, #4a2e1c 100%);
+  -webkit-mask: radial-gradient(circle, #000 2.1px, transparent 2.6px) 0 0 / 9px 9px, radial-gradient(circle closest-side, #000 0%, rgba(0,0,0,.9) 55%, transparent 100%);
+  -webkit-mask-composite: source-in; mask: radial-gradient(circle, #000 2.1px, transparent 2.6px) 0 0 / 9px 9px, radial-gradient(circle closest-side, #000 0%, rgba(0,0,0,.9) 55%, transparent 100%);
+  mask-composite: intersect; }
+.stage::after { position: absolute; z-index: 1; font-family: var(--mono); font-size: 11px; line-height: 2.1; letter-spacing: .02em; color: rgba(23,23,28,.2); white-space: pre; pointer-events: none; }
+.g-peach::before { left: 50%; bottom: calc(var(--orb) * -0.3); transform: translateX(-50%); --orb: 680px; }
+.g-peach::after { content: "nov 28 · allergic to cashews\A oct 14 · loves menya, st. marks\A mar 3 · emma's birthday\A tue · gym 7 am, late finish"; left: 36px; top: 34px; }
+.g-lilac::before { right: -110px; top: -150px; --orb: 400px; }
+.g-lilac::after { content: "03:04 · + fact · emma's birthday\A 03:04 · ~ merge · tuesdays\A 03:05 · ? ask · new office?"; left: 32px; bottom: 26px; }
+.g-sand::before { left: -130px; bottom: -150px; --orb: 380px; }
+.g-sand::after { content: "rules > facts > recap > chat"; right: 32px; top: 22px; }
+.g-mint::before { right: -100px; bottom: -140px; --orb: 360px; }
+.g-mint::after { content: "rule #4 · receipts wait until morning\A source · correction, 11:18 pm"; left: 32px; top: 26px; }
+.g-sky::before { left: -150px; top: 60px; --orb: 420px; }
+.g-sky::after { content: "07:30 · summary\A 09:00 · self-check\A 10:00 · watch\A 13:30 · brief\A 15:10 · check-in\A 18:00 · bills\A 22:00 · quiet"; right: 40px; top: 40px; }
+/* ===== light call card ===== */
+.callcard { background: #fff; color: var(--ink); border: 1px solid rgba(90,58,36,.12); box-shadow: 0 30px 60px -28px rgba(60,40,20,.35); }
+.callcard__avatar { background: #efe7dc; color: #5a3a24; }
+.callcard__name { color: var(--ink); }
+.callcard__state { color: #008069; }
+.callcard__badge { color: var(--peach-ink); border-color: rgba(196,86,42,.35); }
+.callcard__sub { background: #f6f1ea; }
+.callcard__who { color: var(--ink-3); }
+.callcard__who.is-lola { color: var(--peach-ink); }
+#subText { color: var(--ink); }
+.callcard__bar { background: #ece5db; }
+.callcard__time { color: var(--ink-3); }
+.transcript li { color: var(--ink-2); }
+.transcript li.lola b { color: var(--peach-ink); }
+.transcript li:hover { background: #f6f1ea; }
+.transcript li.now { background: #fff1ea; color: var(--ink); }
+
+
+@media (max-width: 960px) { .stage::after { display: none; } .g-peach::before { --orb: 440px; } }
+
+/* ===== ilans.net touch: serif accents, mono labels ===== */
+.top__logo { font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.top__logo span { color: var(--violet); }
+.head__meta { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+.head h1 em, .prose h2 em, .end h2 em { font-family: var(--serif); font-style: normal; font-weight: 500; letter-spacing: inherit; color: var(--peach-ink); }
+.head h1 em { font-size: 1em; }
+.prose h2 em, .end h2 em { font-size: 1em; }
+.kicker { font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin: 84px 0 12px; display: flex; gap: 10px; align-items: center; }
+.kicker b { color: var(--violet-ink); font-weight: 500; }
+.kicker::after { content: ''; height: 1px; width: 44px; background: var(--line); }
+.prose .kicker + h2 { margin-top: 0; }
+.fign { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--violet-ink); margin-right: 8px; }
+.rows--time b { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--peach-ink); }
+.story__k { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.listen__len { font-family: var(--mono); font-size: 12px; }
+.stats b { font-family: var(--serif); font-weight: 500; font-size: 40px; letter-spacing: -0.035em; line-height: 1; margin-bottom: 10px; }
+.stats span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.toc a.on { color: var(--violet-ink); }
+
+/* ===== "Lola remembers" tray ===== */
+.tray { position: fixed; right: 20px; bottom: 20px; z-index: 60; width: 300px; background: rgba(255,255,255,.9); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px -24px rgba(40,30,60,.35); overflow: hidden; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.tray[hidden] { display: block; opacity: 0; transform: translateY(24px); pointer-events: none; }
+.tray__head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: none; border: none; cursor: pointer; text-align: left; color: var(--ink); }
+.tray__orb { width: 22px; height: 22px; border-radius: 50%; flex: none; background: radial-gradient(circle at 35% 30%, #ffd9c7, #ff9e7a 45%, #8a7bff 100%); }
+.tray.got .tray__orb { animation: orbPing .9s var(--ease); }
+@keyframes orbPing { 0% { box-shadow: 0 0 0 0 rgba(255,158,122,.55); } 100% { box-shadow: 0 0 0 12px rgba(255,158,122,0); } }
+.tray__title { flex: 1; font-size: 14px; font-weight: 500; }
+.tray__title em { font-family: var(--serif); font-style: normal; font-weight: 500; font-size: 14px; color: var(--peach-ink); }
+.tray__count { font-family: var(--mono); font-size: 11px; background: var(--soft); border-radius: 999px; padding: 3px 9px; }
+.tray__chev { transition: transform .3s var(--ease); color: var(--ink-3); }
+.tray.min .tray__chev { transform: rotate(180deg); }
+.tray__body { padding: 0 14px 12px; max-height: 46vh; overflow-y: auto; }
+.tray.min .tray__body { display: none; }
+.tray__hello { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; margin-bottom: 10px; }
+.tray__list { list-style: none; display: grid; gap: 6px; }
+.tray__list li { padding: 8px 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 13px; line-height: 1.35; transition: background .4s, border-color .4s, box-shadow .4s; }
+.tray__list li small { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); margin-top: 3px; }
+.tray__list li.new { animation: chipIn .7s var(--ease) both; }
+@keyframes chipIn { from { background: #fff1ea; border-color: #ffb898; } to { background: #fff; border-color: var(--line); } }
+.tray__list li.lit { background: #fff1ea; border-color: #ffb898; box-shadow: 0 0 0 3px rgba(255,158,122,.18); }
+.tray__forget { margin-top: 10px; background: none; border: none; font-size: 12px; color: var(--ink-3); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.tray__forget:hover { color: var(--ink); }
+.flychip { position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none; padding: 7px 12px; border-radius: 999px; background: #fff; border: 1px solid #ffb898; font-size: 12.5px; font-weight: 500; color: var(--ink); box-shadow: 0 12px 30px -10px rgba(196,86,42,.5); white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { .tray { left: 12px; right: 12px; width: auto; bottom: 12px; } }
+
+@media (max-width: 960px) {
+  .duo, .trio { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  .story { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  .story .win .chat { min-height: 0; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .fig .stage { padding: 36px 18px; }
+  .layer:nth-child(n) { margin-right: 0; }
+}
+@media (max-width: 560px) {
+  .head { padding-top: 48px; }
+  .hero { min-height: 470px; padding: 40px 12px 0; }
+  .rows > div, .rows--wide > div { grid-template-columns: 1fr; gap: 4px; }
+  .layer { grid-template-columns: 30px 1fr; }
+  .layer small { display: none; }
+  .listen__note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; }
+  .typing i { animation: none; opacity: .6; }
+  .js .chat[data-play] > .msg { display: block !important; animation: none !important; }
+  .js .chat[data-play] > .typing { display: none !important; }
+}
+/* ===== one font, contrast through weight ===== */
+.head h1 { font-weight: 300; letter-spacing: -0.045em; }
+.prose h2 { font-weight: 350; letter-spacing: -0.03em; }
+.end h2 { font-weight: 300; letter-spacing: -0.04em; }
+.head h1 em, .prose h2 em, .end h2 em { font-weight: 700; letter-spacing: -0.035em; }
+.prose h3 { font-weight: 600; }
+.head__meta, .kicker, .story__k { font-weight: 600; letter-spacing: .14em; font-size: 11px; }
+.head__meta b, .kicker b { font-weight: 800; }
+.stats b { font-weight: 200; font-size: 56px; letter-spacing: -0.05em; }
+.stats span { font-weight: 600; }
+.rows b { font-weight: 600; }
+.rows--time b { font-weight: 700; }
+.fign { font-weight: 700; }
+.layer h4 { font-weight: 650; }
+.tray__title { font-weight: 400; }
+.tray__title em { font-weight: 750; }
+.tray__list li small { font-weight: 600; }
+.lead { font-weight: 300; }
+
+/* ===== Lola's mark ===== */
+.avatar, .tray__orb { background: #5a3a24 url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2256 36 132 132%22%3E%3Cpath d=%22M128 120 C138 120 150 118 162 112 C176 105 176 86.5 160 84 C148 82.5 145.6 74 136 62 C126.4 50 92 46 78 62 C66 75.7 64 100 70 122 C76 144 90 156 103 149 C115 142 108 116 100 98%22 fill=%22none%22 stroke=%22%23faf9f7%22 stroke-width=%2211%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center / 68% no-repeat; }
+.head__mark { display: block; width: 56px; height: 56px; margin: 0 auto 22px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2256 36 132 132%22%3E%3Cpath d=%22M128 120 C138 120 150 118 162 112 C176 105 176 86.5 160 84 C148 82.5 145.6 74 136 62 C126.4 50 92 46 78 62 C66 75.7 64 100 70 122 C76 144 90 156 103 149 C115 142 108 116 100 98%22 fill=%22none%22 stroke=%22%233b2618%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center / contain no-repeat; }
+.end__mark { display: block; width: 44px; height: 44px; margin: 0 auto 18px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2256 36 132 132%22%3E%3Cpath d=%22M128 120 C138 120 150 118 162 112 C176 105 176 86.5 160 84 C148 82.5 145.6 74 136 62 C126.4 50 92 46 78 62 C66 75.7 64 100 70 122 C76 144 90 156 103 149 C115 142 108 116 100 98%22 fill=%22none%22 stroke=%22%233b2618%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ===== The film ===== */
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; border-radius: 14px; border: 1px solid #e6e0d7; background: #f2eee8; box-shadow: 0 30px 60px -40px rgba(59,38,24,.45); }
+.listen__film { margin-left: 18px; }
+
+/* ===== Mobile fit (17.12) ===== */
+.hero { grid-template-columns: minmax(0, 1fr); }
+.hero .phone { width: min(340px, 100%); }
+.listen { flex-wrap: wrap; row-gap: 10px; }
+.listen a { white-space: nowrap; }
+@media (max-width: 560px) {
+  .listen__film { margin-left: 0; }
+  .listen > a:first-child + .listen__len { margin-right: 12px; }
+  .log--soul > div { grid-template-columns: 1fr; margin-bottom: 10px; }
+  .log--soul > div > span { grid-column: 1 !important; }
+  .log--soul > div > span:first-child { line-height: 1.5; }
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top__in">
+    <a class="top__logo" href="../">ilan<span>.</span></a>
+    <nav class="top__nav">
+      <a class="pill" href="../index.html#work">All work</a>
+      <a class="pill pill--dark" href="mailto:ilan@ilans.net?subject=An%20agent%20like%20Lola">Contact ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="head">
+    <span class="head__mark" role="img" aria-label="Lola"></span>
+    <div class="head__meta"><b>December 2026</b><span>Case study</span><span>AI agent</span></div>
+    <h1>Meet Lola: an AI that <em>remembers</em> you</h1>
+    <p>A personal agent that lives in WhatsApp. She keeps a real memory of your life, speaks first when something matters, and has a character of her own.</p>
+    <a class="pill" href="#call">Hear her make a call ↓</a>
+  </div>
+
+  <div class="hero stage g-peach rv">
+    <div class="phone" aria-label="Example chat with Lola">
+      <div class="phone__screen">
+        <div class="phone__bar">
+          <svg class="phone__back" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg>
+          <div class="avatar" aria-hidden="true"></div>
+          <div class="phone__who"><div class="phone__name">Lola</div><div class="phone__status">online</div></div>
+          <div class="phone__icons" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16.5v3a1.8 1.8 0 0 1-2 1.8A17.6 17.6 0 0 1 2.7 5a1.8 1.8 0 0 1 1.8-2h3a1.8 1.8 0 0 1 1.8 1.5c.1.9.4 1.7.7 2.5a1.8 1.8 0 0 1-.4 1.9L8.3 10.2a14.4 14.4 0 0 0 5.5 5.5l1.3-1.3a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.6 2.5.7a1.8 1.8 0 0 1 1.5 1.8z"/></svg>
+          </div>
+        </div>
+        <div class="phone__body wa-wall">
+          <div class="chat" data-play data-loop>
+            <div class="msg msg--me">What was that ramen place I liked in October?<time>8:41 PM <i class="ticks"></i></time></div>
+            <div class="typing"><i></i><i></i><i></i></div>
+            <div class="msg msg--her" data-fact="ramen::Loves Menya on St. Marks Place::chat · October"><b>Menya, on St. Marks Place.</b> You said the broth was "dangerously good" and the line was the only bad part.<time>8:41 PM</time></div>
+            <div class="msg msg--her">Thursday's free after 7. Want me to find a table for two, early, before the line?<time>8:41 PM</time></div>
+            <div class="msg msg--me">Yes please 🙏<time>8:42 PM <i class="ticks"></i></time></div>
+          </div>
+        </div>
+        <div class="wa-input" aria-hidden="true">
+          <div class="wa-input__field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg><span>Message</span></div>
+          <div class="wa-input__mic"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="listen">
+    <a href="#call"><span class="listen__btn"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>Listen to Lola make a call</a>
+    <span class="listen__len">0:58</span>
+    <a href="#film" class="listen__film"><span class="listen__btn"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span>Watch the film</a>
+    <span class="listen__len">1:12</span>
+    <span class="listen__note">All examples on this page are staged</span>
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="On this page">
+      <ol>
+        <li><a href="#memory">Memory that lasts</a></li>
+        <li><a href="#initiative">She speaks first</a></li>
+        <li><a href="#character">A character, not a script</a></li>
+        <li><a href="#call">One request, start to finish</a></li>
+        <li><a href="#abilities">What else she can do</a></li>
+        <li><a href="#trust">Built to be trusted</a></li>
+        <li><a href="#built">How she's built</a></li>
+      </ol>
+    </aside>
+
+    <article class="col prose">
+      <p class="lead">Most assistants wait to be asked, answer, and forget you. Lola is the opposite. She lives in WhatsApp on a number of her own, she remembers what you told her weeks ago, and she starts the conversation when something needs your attention.</p>
+      <p>I designed and built Lola end to end: the character, the conversation design, the memory system, the phone calls and the infrastructure behind them. She has been running every day since November 2026. This page walks through the three things that make her feel like someone rather than something: <strong>memory, initiative and character</strong>.</p>
+      <p>Keep an eye on the corner while you read. This page remembers the way Lola does: what she learns in the conversations below collects there, and it is still there if you come back. It lives only in your browser, and you can make her forget it all with one click.</p>
+
+      <figure class="fig rv film" id="film">
+        <video controls playsinline preload="none" poster="/videos/lola-film-poster.jpg?v=2" aria-label="Lola, a 72-second film">
+          <source src="/videos/lola-film.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="fign">THE FILM · 1:12</span>Memory, initiative, character and one phone call, in a minute and change. Everything in it is staged.</figcaption>
+      </figure>
+
+      <p class="kicker"><b>01</b> Memory</p>
+      <h2 id="memory">Memory that lasts, <em>and cleans itself up</em></h2>
+      <p>Tell Lola something once, in passing, and it is still there weeks later, exactly when it matters. No "as an AI, I don't remember previous conversations".</p>
+
+      <figure class="fig rv">
+        <div class="stage g-lilac">
+          <div class="duo">
+            <div class="win"><div class="win__bar"><b>Nov 28</b><span>said in passing</span></div>
+              <div class="chat wa-wall" data-play>
+                <div class="msg msg--me">Lunch was a disaster, they put cashews in the salad again. I'm allergic, I keep forgetting to say it.<time>1:12 PM <i class="ticks"></i></time></div>
+                <div class="typing"><i></i><i></i><i></i></div>
+                <div class="msg msg--her" data-fact="cashew::Allergic to cashews::chat · Nov 28">Ugh, sorry. Noted: <b>allergic to cashews</b>. I'll keep an eye out for you.<time>1:12 PM</time></div>
+              </div></div>
+            <div class="win"><div class="win__bar"><b>Dec 19</b><span>three weeks later</span></div>
+              <div class="chat wa-wall" data-play>
+                <div class="msg msg--me">Find me a place for dinner with Emma on Thursday, something Asian.<time>5:05 PM <i class="ticks"></i></time></div>
+                <div class="typing"><i></i><i></i><i></i></div>
+                <div class="msg msg--her">Two good options near you. I skipped <b>Thai House</b>: half their menu is cashew-based. Want the list?<time>5:06 PM</time></div>
+              </div></div>
+          </div>
+        </div>
+        <figcaption><span class="fign">FIG. 01</span>A detail mentioned once, used three weeks later without being asked.</figcaption>
+      </figure>
+
+      <p>Every reply is written with four layers of memory in front of her, in order of authority. Rules beat facts, facts beat the recap, and the recap beats the last few messages.</p>
+
+      <figure class="fig fig--mid rv">
+        <div class="stage g-sand">
+          <div class="layers">
+            <div class="layer"><i>01</i><div><h4>Standing rules</h4><p>Your corrections, turned into rules you approved. Always read first.</p></div><small>you approve</small></div>
+            <div class="layer"><i>02</i><div><h4>Facts</h4><p>People, preferences, places, dates. Each with its source and when she learned it.</p></div><small>months</small></div>
+            <div class="layer"><i>03</i><div><h4>Nightly recap</h4><p>Eight lines on what is going on in your life right now.</p></div><small>rewritten nightly</small></div>
+            <div class="layer"><i>04</i><div><h4>The conversation</h4><p>The latest messages, including photos, voice notes and files.</p></div><small>today</small></div>
+          </div>
+        </div>
+      </figure>
+
+      <h3>The night shift</h3>
+      <p>At 3 AM, while you sleep, Lola rereads the last day of conversation. New facts are saved, duplicates are merged into one, and contradictions are brought to you in the morning instead of being quietly overwritten. Anything that looks like a password or a code never makes it into memory.</p>
+<div class="code log" aria-label="Example nightly memory report" data-fact="emma::Emma's birthday is March 3::nightly memory||window::Prefers window seats::nightly memory||tue::Tuesdays: gym 7 AM, late finish::nightly memory"><div><span><span class="c">3:04 AM</span></span><span><span class="c">nightly memory</span></span></div><div><span><span class="add">+ fact</span></span><span>Emma's birthday is March 3</span></div><div><span><span class="add">+ fact</span></span><span>prefers window seats on flights</span></div><div><span><span class="mrg">~ merge</span></span><span>"works late Tue" + "gym Tue 7am"  →  Tuesdays: gym 7 AM, late finish</span></div><div><span><span class="ask">? ask</span></span><span>moved to a new office, or just a visit?</span></div><div><span><span class="no">× skip</span></span><span>6-digit code (looks like a secret)</span></div><div><span><span class="c">recap</span></span><span><span class="c">8 lines written · report at 7:30 AM</span></span></div></div>
+
+      <h3>Corrections become rules</h3>
+      <p>When you correct her, she suggests turning the correction into a standing rule, and you decide with one tap. Approved rules sit above everything else she knows, nothing automatic can change them, and only you can delete them.</p>
+
+      <figure class="fig fig--mid rv">
+        <div class="stage g-mint">
+          <div class="win" style="max-width:420px;margin:0 auto;"><div class="win__bar"><b>Lola</b><span>a correction becomes a rule</span></div>
+            <div class="chat wa-wall" data-play>
+              <div class="msg msg--me">Please stop sending me receipts at night.<time>11:18 PM <i class="ticks"></i></time></div>
+              <div class="typing"><i></i><i></i><i></i></div>
+              <div class="msg msg--her">Sorry about that. Should I make it a standing rule? <b>Receipts wait until morning.</b>
+                <div class="msg__btns"><span class="on">Make it a rule</span><span>Just tonight</span></div><time>11:18 PM</time></div>
+              <div class="msg msg--sys" data-fact="rule4::Rule #4: receipts wait until morning::standing rule">Standing rule #4 saved</div>
+            </div></div>
+        </div>
+      </figure>
+
+      <p class="kicker"><b>02</b> Initiative</p>
+      <h2 id="initiative">She speaks first, <em>only when it matters</em></h2>
+      <p>A real assistant doesn't wait to be asked. Lola opens the conversation herself, and she is just as deliberate about when not to. Here is one ordinary day, as it looks in WhatsApp.</p>
+
+      <figure class="fig rv">
+        <div class="stage g-sky">
+          <div class="day win"><div class="win__bar"><b>Lola</b><span>one day</span></div>
+            <div class="chat wa-wall" data-play>
+              <div class="msg msg--sys">Today</div>
+              <div class="msg msg--her">Morning ☀️ Two meetings today. Also: you emailed Josh about the quote 6 days ago and he never replied. Nudge him?<time>7:30 AM</time></div>
+              <div class="msg msg--me">Yes, short and friendly<time>7:41 AM <i class="ticks"></i></time></div>
+              <div class="msg msg--sys">9:00 AM · self-check passed, no message sent</div>
+              <div class="msg msg--her" data-fact="london::Watching a London flight, now $412::watch · daily">The London flight you're watching dropped to <b>$412</b>. I checked twice, it's real.<time>10:02 AM</time></div>
+              <div class="msg msg--her" data-fact="rachel::Rachel wants 3-month pricing::meeting brief">Meeting Rachel at 2. Last time she asked about pricing for 3 months. The café on Bleecker is a 9 min walk 📍<time>1:30 PM</time></div>
+              <div class="msg msg--her">How did it go with Rachel? Want me to send her the deck you mentioned?<time>3:10 PM</time></div>
+              <div class="msg msg--me">Went great. Yes, send it<time>3:12 PM <i class="ticks"></i></time></div>
+              <div class="msg msg--her">Your electric bill is due Sunday. Put 10 minutes on Friday morning to pay it?<div class="msg__btns"><span class="on">Yes</span><span>Not now</span></div><time>6:00 PM</time></div>
+              <div class="msg msg--sys">10:00 PM · quiet hours · 2 messages held until morning</div>
+            </div></div>
+        </div>
+        <figcaption><span class="fign">FIG. 02</span>One day with Lola. Everything she sends is something you'd want to know; everything else waits.</figcaption>
+      </figure>
+
+      <div class="rows rows--time">
+        <div><b>7:30 AM</b><span>Morning summary: today's meetings, what changed overnight, and emails you sent days ago that nobody answered.</span></div>
+        <div><b>9:00 AM</b><span>Self-check: she tests her own systems every morning. You only hear about it when something is actually broken.</span></div>
+        <div><b>10:00 AM</b><span>Watching for you: a price, a ticket release, a page that should change. She double-checks before she says anything.</span></div>
+        <div><b>1:30 PM</b><span>A brief 30 minutes before you meet someone: who they are, your last thread, and a map pin with the walking time.</span></div>
+        <div><b>3:10 PM</b><span>A check-in after the meeting, so the follow-up actually happens.</span></div>
+        <div><b>6:00 PM</b><span>Bills and expiry dates, with a suggested slot in your calendar.</span></div>
+        <div><b>10:00 PM</b><span>Quiet hours until 7:30 AM, and during meetings. Reminders you asked for still come through.</span></div>
+      </div>
+
+      <p class="kicker"><b>03</b> Character</p>
+      <h2 id="character">A character, <em>not a script</em></h2>
+      <p>Lola was designed as a someone, not a something. She is warm and a little playful, genuinely curious about your work, and calm when you aren't. She can do a lot of things, but that is part of her, not all of her.</p>
+
+      <figure class="fig rv">
+        <div class="stage g-peach">
+          <div class="trio">
+            <div class="win"><div class="win__bar"><b>Curious</b><span>10:10 PM</span></div>
+              <div class="chat wa-wall"><div class="msg msg--me">Finally got the little screen working on the Raspberry Pi.<time>10:10 PM <i class="ticks"></i></time></div>
+                <div class="msg msg--her">Wait, the one that didn't fit the case? Show me! 👀<time>10:10 PM</time></div></div></div>
+            <div class="win"><div class="win__bar"><b>Calm</b><span>4:44 PM</span></div>
+              <div class="chat wa-wall"><div class="msg msg--me">Everything's on fire today.<time>4:44 PM <i class="ticks"></i></time></div>
+                <div class="msg msg--her">Okay. No list of fixes right now. Want me to just move tomorrow's 9 AM so you get a slow morning?<time>4:44 PM</time></div></div></div>
+            <div class="win"><div class="win__bar"><b>Opinionated</b><span>11:20 AM</span></div>
+              <div class="chat wa-wall"><div class="msg msg--me">A or B for the landing page?<time>11:20 AM <i class="ticks"></i></time></div>
+                <div class="msg msg--her">Honestly? B. A is shouting. B lets the work talk.<time>11:20 AM</time></div></div></div>
+          </div>
+        </div>
+      </figure>
+
+      <p>Her personality is a design artifact. It lives in a single file that only a human edits. She can suggest changes to it, but she can't rewrite who she is.</p>
+<div class="code log log--soul" aria-label="Excerpt of Lola's character file"><div><span><span class="c"># soul.md · edited by a human only</span></span></div><div><span><span class="h">who you are</span></span><span>a curious companion, not a "personal assistant"</span></div><div><span><span class="h">how you talk</span></span><span>warm and playful, short, a wink now and then</span></div><div><span><span class="h">when he's stressed</span></span><span>slow down. be there first, solve second</span></div><div><span><span class="h">what you never do</span></span><span>pretend, flatter, or fill silence with words</span></div></div>
+      <p>When family writes to her number, she switches to a softer mode: warm, helpful, and she passes the message on.</p>
+
+      <p class="kicker"><b>04</b> All three at once</p>
+      <h2 id="call">One request, <em>start to finish</em></h2>
+      <p>Daniel runs a small design studio in New York. The AC in the meeting room is dripping again, and he has a client tomorrow. He sends one voice note. Lola remembers who fixed it last time, calls him, negotiates the time, asks him to text when he leaves, and comes back with a summary Daniel approves with one tap. Press play to hear the call.</p>
+
+      <figure class="fig rv">
+        <div class="stage g-lilac">
+          <div class="story">
+            <div>
+              <p class="story__k"><span>01</span>The ask · 8:12 AM</p>
+              <div class="win"><div class="win__bar"><b>Lola</b><span>online</span></div>
+                <div class="chat wa-wall" data-play>
+                  <div class="msg msg--me msg--voice" data-fact="client11::Daniel has a client tomorrow at 11::Daniel's voice note"><span class="vn__play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="vn__wave" aria-hidden="true"></span><span class="vn__len">0:06</span>
+                    <span class="vn__text">"Lola, the AC in the meeting room is dripping again. Call the technician and get him here tomorrow, I have a client at 11."</span><time>8:12 AM <i class="ticks"></i></time></div>
+                  <div class="typing"><i></i><i></i><i></i></div>
+                  <div class="msg msg--her" data-fact="mike-aug::Mike from CoolAir fixed the AC in August::Daniel's history||mike-40::That repair took him 40 minutes::Daniel's history||mike-late::Mike was 40 minutes late last time::Daniel's history">On it. I'll call <b>Mike from CoolAir</b>, he fixed it in August. Last time he was 40 minutes late, so I'll ask him to come early and text when he leaves.<time>8:12 AM</time></div>
+                </div></div>
+            </div>
+            <div>
+              <p class="story__k"><span>02</span>The call · 0:58</p>
+              <div class="callcard">
+                <div class="callcard__top">
+                  <div class="callcard__avatar" aria-hidden="true">M</div>
+                  <div><div class="callcard__name">Mike · CoolAir</div><div class="callcard__state" id="callState">Lola is calling</div></div>
+                  <span class="callcard__badge">AI call</span>
+                </div>
+                <div class="callcard__sub" aria-live="polite"><span class="callcard__who" id="subWho">Tap play</span><span id="subText">Hear Lola make the call, with live subtitles.</span></div>
+                <div class="callcard__ctrl">
+                  <button class="callcard__play" id="callPlay" aria-label="Play the call"><svg class="i-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></button>
+                  <div class="callcard__bar" id="callBar"><i id="callFill"></i></div>
+                  <span class="callcard__time" id="callTime">0:00</span>
+                </div>
+                <audio id="callAudio" preload="metadata" src="../audio/lola-call.mp3"></audio>
+                <ol class="transcript" id="transcript"></ol>
+              </div>
+            </div>
+            <div>
+              <p class="story__k"><span>03</span>The result · 8:16 AM</p>
+              <div class="win"><div class="win__bar"><b>Lola</b><span>online</span></div>
+                <div class="chat wa-wall" data-play>
+                  <div class="msg msg--her">Done ✅ Mike's coming tomorrow at <b>8:30</b> and he'll be out before 10.<br>$180 if it's the drain line, plus $120 if it needs refrigerant.<br>He'll text when he leaves. Add it to your calendar and ask Sarah to let him in?
+                    <div class="msg__btns"><span class="on">Yes</span><span>Calendar only</span></div><time>8:16 AM</time></div>
+                  <div class="msg msg--sys">Daniel tapped "Yes"</div>
+                  <div class="typing"><i></i><i></i><i></i></div>
+                  <div class="msg msg--her">Done. I messaged Sarah, and I'll check at 8:45 tomorrow that he showed up.<time>8:17 AM</time></div>
+                  <div class="msg msg--sys">Tomorrow</div>
+                  <div class="msg msg--her">Mike's on his way, about 10 minutes out. Sarah's already at the office 👍<time>8:22 AM</time></div>
+                </div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><span class="fign">FIG. 03</span>A staged call. The voices are generated and the script was written for this page; the flow is the one Lola runs every day.</figcaption>
+      </figure>
+
+      <p>All three ideas show up in under a minute:</p>
+      <div class="rows">
+        <div><b>Memory</b><span>Who fixed it last time, how late he was, how long the job took.</span></div>
+        <div><b>Initiative</b><span>She asks him to text when he leaves, and checks in the next morning without being asked.</span></div>
+        <div><b>Character</b><span>She negotiates warmly, and gives a reason instead of just pushing.</span></div>
+        <div><b>Trust</b><span>She says up front that she's an AI assistant, and asks before messaging anyone else.</span></div>
+      </div>
+
+      <p class="kicker"><b>05</b> Abilities</p>
+      <h2 id="abilities">What else <em>she can do</em></h2>
+      <p>Memory and character are the point, but Lola also has hands.</p>
+      <div class="rows rows--wide">
+        <div><b>Phone calls</b><span>She calls businesses for you in English or Hebrew, waits for hello, keeps it short, and sends back a tidy answer.</span></div>
+        <div><b>Mail and calendar</b><span>Reads, drafts and schedules. Nothing goes out without your yes.</span></div>
+        <div><b>Browses for you</b><span>Opens real pages in her own browser, reads them and reports back with screenshots.</span></div>
+        <div><b>Sees what you send</b><span>Photos, videos, voice notes and PDFs, and she can come back to them later.</span></div>
+        <div><b>Runs the home</b><span>Air conditioning, TV and the robot vacuum, through a small server at home.</span></div>
+      </div>
+
+      <p class="kicker"><b>06</b> Trust</p>
+      <h2 id="trust">Built to be <em>trusted</em></h2>
+      <p>An agent that remembers your life and acts on your behalf has to earn it. These are the rules Lola is built around.</p>
+      <ul class="dots">
+        <li><strong>She asks before she acts.</strong> Anything that leaves your phone, an email, an event, a call, waits for a one-tap yes.</li>
+        <li><strong>Secrets never enter memory.</strong> Passwords, codes and card numbers are filtered out before anything is saved.</li>
+        <li><strong>Quiet by design.</strong> Quiet hours, held messages, and a self-check that stays silent when all is well.</li>
+        <li><strong>Tested on real conversations.</strong> Every change runs against a set of real past chats and is graded before it goes live.</li>
+      </ul>
+      <div class="stats">
+        <div><b>4</b><span>memory layers in every reply</span></div>
+        <div><b>3 AM</b><span>nightly memory clean-up</span></div>
+        <div><b>1.1s</b><span>to her first word on a call</span></div>
+        <div><b>32</b><span>real chats in the test set</span></div>
+      </div>
+
+      <p class="kicker"><b>07</b> Stack</p>
+      <h2 id="built">How she's <em>built</em></h2>
+      <p>Lola runs on Claude (Sonnet for thinking, Haiku for quick tasks), talks through the WhatsApp Cloud API, keeps her memory in Supabase and runs on Vercel. Calls go through ElevenLabs voice, browsing through Playwright, and home control through a Raspberry Pi agent. I designed the character, the conversation flows and the memory model, and wrote the code.</p>
+    </article>
+  </div>
+
+  <section class="end">
+    <span class="end__mark" aria-hidden="true"></span>
+    <h2>Want a Lola <em>for your business?</em></h2>
+    <p>I design and build AI agents that remember, take initiative and sound like someone you'd hire.</p>
+    <a class="pill pill--dark" href="mailto:ilan@ilans.net?subject=An%20agent%20like%20Lola">Talk to me ↗</a>
+    <a class="pill" href="../index.html#work">See more work</a>
+  </section>
+</main>
+
+
+<aside class="tray" id="tray" hidden aria-label="What Lola remembers from this page">
+  <button class="tray__head" id="trayToggle" aria-expanded="true"><span class="tray__orb" aria-hidden="true"></span><span class="tray__title">Lola <em>remembers</em></span><span class="tray__count" id="trayCount">0</span><svg class="tray__chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="tray__body" id="trayBody">
+    <p class="tray__hello" id="trayHello">What Lola learns on this page collects here.</p>
+    <ul class="tray__list" id="trayList" aria-live="polite"></ul>
+    <button class="tray__forget" id="trayForget">Forget everything</button>
+  </div>
+</aside>
+
+<footer class="foot"><div class="foot__in"><span>Ilan Lenzner © 2026</span><a href="mailto:ilan@ilans.net">ilan@ilans.net</a></div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io0 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io0.unobserve(e.target); } }); }, { threshold: 0.08 });
+    rv.forEach(function (e) { io0.observe(e); });
+  } else rv.forEach(function (e) { e.classList.add('in'); });
+
+  /* toc scrollspy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+  var heads = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + 140, on = -1;
+    heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top + window.scrollY <= y) on = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === on); });
+  }
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+
+
+  /* ===== "Lola remembers": the page keeps what Lola learns ===== */
+  var MKEY = 'lola-page-memory-v1';
+  var tray = document.getElementById('tray'), tlist = document.getElementById('trayList'), tbody = document.getElementById('trayBody');
+  var tcount = document.getElementById('trayCount'), thello = document.getElementById('trayHello'), ttoggle = document.getElementById('trayToggle');
+  var store = []; try { store = JSON.parse(localStorage.getItem(MKEY)) || []; } catch (e) {}
+  function save() { try { localStorage.setItem(MKEY, JSON.stringify(store)); } catch (e) {} }
+  function has(k) { return store.some(function (f) { return f.k === k; }); }
+  function addChip(f) { var li = document.createElement('li'); li.dataset.k = f.k; li.innerHTML = '<span></span><small></small>'; li.firstChild.textContent = f.t; li.lastChild.textContent = f.s; tlist.appendChild(li); return li; }
+  function parseFacts(el) { return (el.getAttribute('data-fact') || '').split('||').filter(Boolean).map(function (x) { var p = x.split('::'); return { k: p[0], t: p[1], s: p[2] }; }); }
+  function setMin(m) { tray.classList.toggle('min', m); ttoggle.setAttribute('aria-expanded', String(!m)); }
+  setMin(window.innerWidth < 1500);
+  ttoggle.addEventListener('click', function () { setMin(!tray.classList.contains('min')); });
+  if (store.length) { store.forEach(addChip); tcount.textContent = store.length; thello.textContent = 'Welcome back. I kept these from your last visit.'; tray.hidden = false; }
+  function ping() { tray.classList.remove('got'); void tray.offsetWidth; tray.classList.add('got'); }
+  function fly(f, fromEl, done) {
+    if (has(f.k)) { if (done) done(); return; }
+    store.push(f); save();
+    tray.hidden = false; tcount.textContent = store.length;
+    var li = addChip(f); li.style.visibility = 'hidden';
+    if (!tray.classList.contains('min')) tbody.scrollTop = tbody.scrollHeight;
+    function land() { li.style.visibility = ''; li.classList.add('new'); ping(); if (done) done(); }
+    var a = fromEl && fromEl.getBoundingClientRect();
+    if (reduce || !a || a.bottom < 0 || a.top > innerHeight || !document.body.animate) { land(); return; }
+    var c = document.createElement('div'); c.className = 'flychip'; c.textContent = f.t; document.body.appendChild(c);
+    requestAnimationFrame(function () {
+      var target = tray.classList.contains('min') ? ttoggle : li, b = target.getBoundingClientRect();
+      var w = c.offsetWidth, h = c.offsetHeight;
+      var x0 = a.left + a.width / 2 - w / 2, y0 = a.top + Math.min(a.height / 2, 40) - h / 2;
+      var x1 = tray.classList.contains('min') ? b.left + b.width / 2 - w / 2 : b.left, y1 = b.top + b.height / 2 - h / 2;
+      var an = c.animate([
+        { transform: 'translate(' + x0 + 'px,' + y0 + 'px) scale(.85)', opacity: 0 },
+        { transform: 'translate(' + x0 + 'px,' + (y0 - 16) + 'px) scale(1)', opacity: 1, offset: .2 },
+        { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(.96)', opacity: 1, offset: .92 },
+        { transform: 'translate(' + x1 + 'px,' + y1 + 'px) scale(.96)', opacity: 0 }
+      ], { duration: 1250, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+      an.onfinish = function () { c.remove(); land(); };
+    });
+  }
+  function remember(el) {
+    var fs = parseFacts(el).filter(function (f) { return !has(f.k); });
+    fs.forEach(function (f, i) { setTimeout(function () { fly(f, el); }, i * 520); });
+  }
+  function light(keys) {
+    keys.forEach(function (k) {
+      function glow() { var li = tlist.querySelector('li[data-k="' + k + '"]'); if (!li) return; li.classList.add('lit'); setTimeout(function () { li.classList.remove('lit'); }, 3800); if (!tray.classList.contains('min')) tbody.scrollTop = li.offsetTop - 40; ping(); }
+      if (has(k)) { glow(); return; }
+      var src = document.querySelector('[data-fact*="' + k + '::"]');
+      if (src) { var f = parseFacts(src).filter(function (x) { return x.k === k; })[0]; fly(f, document.querySelector('.callcard'), glow); }
+    });
+  }
+  document.getElementById('trayForget').addEventListener('click', function () {
+    store = []; save(); tlist.innerHTML = ''; tcount.textContent = '0';
+    thello.textContent = 'Forgotten. Lola keeps nothing from this page now.';
+  });
+  /* facts outside chats (the nightly report) arrive when they scroll into view */
+  if ('IntersectionObserver' in window) {
+    var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { remember(e.target); fio.unobserve(e.target); } }); }, { threshold: 0.6 });
+    document.querySelectorAll('[data-fact]').forEach(function (el) { if (!el.closest('.chat[data-play]') || reduce) fio.observe(el); });
+  }
+
+  /* voice-note bars */
+  document.querySelectorAll('.vn__wave').forEach(function (w) {
+    for (var i = 0; i < 28; i++) { var b = document.createElement('i'); b.style.height = (25 + Math.abs(Math.sin(i * 1.3) * 55) + (i * 13 % 20)) + '%'; w.appendChild(b); }
+  });
+
+  /* the call: player, live subtitles, clickable transcript */
+  var CUES = [[4.45, 5.4, "Mike", "CoolAir, this is Mike."], [5.85, 18.59, "Lola", "Hi Mike, this is Lola, Daniel's digital assistant at Northline Studio. The meeting-room AC is dripping again, the same unit you fixed in August. Any chance you could come by tomorrow morning?"], [19.04, 23.3, "Mike", "Tomorrow... I've got a job in Brooklyn at ten. I could do two."], [23.75, 30.03, "Lola", "Two o'clock is a little late for them, they have a client at eleven. How about eight-thirty, before Brooklyn?"], [30.48, 33.11, "Mike", "Eight-thirty... alright, as long as it's under an hour."], [33.56, 40.42, "Lola", "In August it took you forty minutes, so I think we're good. Roughly what are we looking at?"], [40.87, 45.12, "Mike", "If it's just the drain line, one-eighty. If it needs refrigerant, another one-twenty."], [45.57, 51.42, "Lola", "Perfect. One small favor: could you text me when you head out? Just so someone's there to let you in."], [51.87, 53.21, "Mike", "Sure, I'll text."], [53.66, 56.8, "Lola", "Thanks Mike, see you tomorrow at eight-thirty. Have a good one!"]];
+  var audio = document.getElementById('callAudio');
+  if (audio) {
+    var card = audio.closest('.callcard'), list = document.getElementById('transcript');
+    var who = document.getElementById('subWho'), txt = document.getElementById('subText');
+    var fill = document.getElementById('callFill'), tm = document.getElementById('callTime'), st = document.getElementById('callState');
+    var fmt = function (t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); };
+    CUES.forEach(function (c) {
+      var li = document.createElement('li'); li.className = c[2].toLowerCase();
+      li.innerHTML = '<b>' + c[2] + '</b><span></span>'; li.lastChild.textContent = c[3];
+      li.addEventListener('click', function () { audio.currentTime = c[0]; audio.play(); });
+      list.appendChild(li);
+    });
+    var items = list.children, cur = -2;
+    function show(i) {
+      if (i === cur) return; cur = i;
+      Array.prototype.forEach.call(items, function (li, k) { li.classList.toggle('now', k === i); });
+      if (i >= 0) {
+        who.textContent = CUES[i][2]; who.classList.toggle('is-lola', CUES[i][2] === 'Lola'); txt.textContent = CUES[i][3];
+        list.scrollTo({ top: items[i].offsetTop - 60, behavior: 'smooth' });
+        var LIT = { 1: ['mike-aug'], 3: ['client11'], 5: ['mike-40'], 7: ['mike-late'] };
+        if (LIT[i]) light(LIT[i]);
+      }
+    }
+    audio.addEventListener('timeupdate', function () {
+      var t = audio.currentTime, i = -1;
+      for (var k = 0; k < CUES.length; k++) if (t >= CUES[k][0] - 0.05) i = k;
+      if (t < CUES[0][0]) { who.textContent = 'Ringing'; who.classList.remove('is-lola'); txt.textContent = '...'; st.textContent = 'Lola is calling'; cur = -1; }
+      else { show(i); st.textContent = 'On call · ' + fmt(t - CUES[0][0]); }
+      fill.style.width = (100 * t / (audio.duration || 58)) + '%'; tm.textContent = fmt(t);
+    });
+    audio.addEventListener('play', function () { card.classList.add('is-playing'); });
+    audio.addEventListener('pause', function () { card.classList.remove('is-playing'); });
+    audio.addEventListener('ended', function () { card.classList.remove('is-playing'); st.textContent = 'Call ended'; });
+    document.getElementById('callPlay').addEventListener('click', function () { audio.paused ? audio.play() : audio.pause(); });
+    document.getElementById('callBar').addEventListener('click', function (e) {
+      var r = this.getBoundingClientRect(); audio.currentTime = (e.clientX - r.left) / r.width * (audio.duration || 58);
+    });
+  }
+
+  /* chats play message by message, typing dots before Lola speaks */
+  function play(chat) {
+    if (chat._playing) return;
+    chat._playing = true;
+    var items = Array.prototype.slice.call(chat.children);
+    items.forEach(function (el) { el.classList.remove('shown'); });
+    var i = 0;
+    function next() {
+      if (i >= items.length) {
+        chat._playing = false;
+        if (chat.hasAttribute('data-loop')) setTimeout(function () { play(chat); }, 4200);
+        return;
+      }
+      var el = items[i++];
+      if (el.classList.contains('typing')) { el.classList.add('shown'); setTimeout(function () { el.classList.remove('shown'); next(); }, 1100); return; }
+      el.classList.add('shown');
+      if (el.hasAttribute('data-fact')) remember(el);
+      setTimeout(next, el.classList.contains('msg--me') ? 700 : (el.classList.contains('msg--sys') ? 500 : 900));
+    }
+    next();
+  }
+  var chats = document.querySelectorAll('.chat[data-play]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    chats.forEach(function (c) { Array.prototype.forEach.call(c.children, function (el) { if (!el.classList.contains('typing')) el.classList.add('shown'); }); });
+  } else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }); }, { threshold: 0.3 });
+    chats.forEach(function (c) { io.observe(c); });
+  }
+})();
+</script>
+</body>
+</html>
