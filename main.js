@@ -952,8 +952,9 @@ function trackEvent(path) {
 (function() {
     if (REDUCED) return;
     /* Lens card is excluded: its preview is a full-page screenshot whose top
-       nav must stay fully visible, so it keeps an exact 16:10 fit (no oversize). */
-    var medias = document.querySelectorAll('.case:not([data-focus="lens"]) .case-media');
+       nav must stay fully visible, so it keeps an exact 16:10 fit (no oversize). Lola's card is composed
+       edge to edge for 16:10 too, so it is excluded the same way. */
+    var medias = document.querySelectorAll('.case:not([data-focus="lens"]):not([data-focus="lola"]) .case-media');
     if (!medias.length) return;
     medias.forEach(function(m) { m.classList.add('parallax'); });
 

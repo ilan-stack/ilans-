@@ -197,9 +197,27 @@
             <h2 class="section-title">Things I've built.</h2>
         </div>
 
-        <article class="case reveal c-lime" data-focus="ai-studio">
+        <article class="case reveal c-coral" data-focus="lola">
+            <a href="work/lola.html" class="case-media" aria-label="Lola - read the case study and watch the film">
+                <picture><source srcset="images/lola-flagship.webp?v=2" type="image/webp"><img src="images/lola-flagship.jpg?v=2" alt="Lola - a WhatsApp chat where she remembers an allergy mentioned weeks earlier" class="has-video" loading="eager" decoding="async"></picture>
+                <video data-src="videos/lola-flagship.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </a>
+            <div class="case-body">
+                <p class="case-kicker">Personal AI agent · WhatsApp · Voice calls <span class="badge">● Running daily</span></p>
+                <h3 class="case-title"><a href="work/lola.html">Lola</a></h3>
+                <p class="case-line">An AI agent that lives in WhatsApp on a number of her own, built around three things most assistants lack. Memory: tell her something once and it is still there weeks later, cleaned up every night. Initiative: she starts the conversation when something matters, and stays quiet when it doesn't. Character: a personality a human writes and she can't rewrite. She also places phone calls for you, and asks before anything goes out.</p>
+                <p class="case-stat"><span class="case-stat-num">4</span><span class="case-stat-label">memory layers behind every reply · nightly clean-up at 3 AM</span></p>
+                <p class="case-meta">Claude (Sonnet + Haiku) · WhatsApp Cloud API · Supabase · ElevenLabs voice · Playwright · Raspberry Pi agent · Vercel</p>
+                <div class="case-links">
+                    <a href="work/lola.html" class="link-pill">Case study →</a>
+                    <a href="work/lola.html#film" class="link-plain">Watch the film · 1:12 →</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="case flip reveal c-lime" data-focus="ai-studio">
             <a href="https://studio.ilans.net/" target="_blank" rel="noopener" class="case-media" aria-label="AI Studio - read the experiment">
-                <picture><source srcset="images/studio-preview.webp" type="image/webp"><img src="images/studio-preview.jpg" alt="AI Studio - self-hosted web app orchestrating 25+ AI models on a $500 PC" loading="eager" decoding="async"></picture>
+                <picture><source srcset="images/studio-preview.webp" type="image/webp"><img src="images/studio-preview.jpg" alt="AI Studio - self-hosted web app orchestrating 25+ AI models on a $500 PC" loading="lazy" decoding="async"></picture>
             </a>
             <div class="case-body">
                 <p class="case-kicker">Self-hosted AI infrastructure · The Experiment <span class="badge">● EN / עב</span></p>
@@ -213,7 +231,7 @@
             </div>
         </article>
 
-        <article class="case flip reveal c-amber" data-focus="portal">
+        <article class="case reveal c-amber" data-focus="portal">
             <div class="case-media portal" role="img" aria-label="Diagram: six AI production tools on one internal portal - game-UI retheme, localization QA, icon generation, Spine tools, AI Studio and an animation tool of my own">
                 <div class="portal-bar" aria-hidden="true"><i></i><i></i><i></i><span>AI tools portal · internal network</span></div>
                 <ul class="portal-grid" aria-hidden="true">
@@ -238,7 +256,7 @@
             </div>
         </article>
 
-        <article class="case reveal c-green" data-focus="lens">
+        <article class="case flip reveal c-green" data-focus="lens">
             <a href="https://lens-extension.online/" target="_blank" rel="noopener" class="case-media" aria-label="Lens - open live site">
                 <picture><source srcset="images/lens-preview.webp?v=4" type="image/webp"><img src="images/lens-preview.jpg?v=4" alt="Lens - a free reading and writing tool for people with dyslexia" class="has-video" loading="lazy" decoding="async"></picture>
                 <video data-src="videos/lens-preview.mp4?v=4" muted loop playsinline preload="none" aria-hidden="true"></video>
@@ -252,24 +270,6 @@
                 <div class="case-links">
                     <a href="https://lens-extension.online/" target="_blank" rel="noopener" class="link-pill">Live site →</a>
                     <a href="https://lens.ilans.net/" target="_blank" rel="noopener" class="link-plain">Case study →</a>
-                </div>
-            </div>
-        </article>
-
-        <article class="case flip reveal c-coral" data-focus="lola">
-            <a href="work/lola.html" class="case-media" aria-label="Lola - read the case study and watch the film">
-                <picture><source srcset="images/lola-flagship.webp" type="image/webp"><img src="images/lola-flagship.jpg" alt="Lola - a WhatsApp chat where she remembers an allergy mentioned weeks earlier" class="has-video" loading="lazy" decoding="async"></picture>
-                <video data-src="videos/lola-flagship.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-            </a>
-            <div class="case-body">
-                <p class="case-kicker">Personal AI agent · WhatsApp · Voice calls <span class="badge">● Running daily</span></p>
-                <h3 class="case-title"><a href="work/lola.html">Lola</a></h3>
-                <p class="case-line">An AI agent that lives in WhatsApp on a number of her own, built around three things most assistants lack. Memory: tell her something once and it is still there weeks later, cleaned up every night. Initiative: she starts the conversation when something matters, and stays quiet when it doesn't. Character: a personality a human writes and she can't rewrite. She also places phone calls for you, and asks before anything goes out.</p>
-                <p class="case-stat"><span class="case-stat-num">4</span><span class="case-stat-label">memory layers behind every reply · nightly clean-up at 3 AM</span></p>
-                <p class="case-meta">Claude (Sonnet + Haiku) · WhatsApp Cloud API · Supabase · ElevenLabs voice · Playwright · Raspberry Pi agent · Vercel</p>
-                <div class="case-links">
-                    <a href="work/lola.html" class="link-pill">Case study →</a>
-                    <a href="work/lola.html#film" class="link-plain">Watch the film · 1:12 →</a>
                 </div>
             </div>
         </article>
@@ -720,7 +720,7 @@
     </div>
 </div>
 
-<script src="main.js?v=52" defer></script>
+<script src="main.js?v=53" defer></script>
 <script src="intro.js?v=5" defer></script>
 <script src="agent.js?v=44" defer></script>
 <script src="portrait-live.js?v=3" defer></script>
