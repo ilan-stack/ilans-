@@ -64,11 +64,12 @@ document.querySelectorAll('.case, .mini').forEach(function(card) {
     if (!video) return;
     card.addEventListener('mouseenter', function() {
         if (!video.src && video.dataset.src) video.src = video.dataset.src;
-        video.currentTime = 0;
-        video.play().catch(function() {});
+        if (video.paused) { video.currentTime = 0; video.play().catch(function() {}); }
     });
     card.addEventListener('mouseleave', function() {
-        video.pause();
+        // a card that is playing because it is in focus (see below) keeps playing
+        var frame = video.closest('.case-media, .mini-media');
+        if (!(frame && frame.classList.contains('playing'))) video.pause();
     });
 });
 
@@ -1032,6 +1033,47 @@ function trackEvent(path) {
         });
     }, { threshold: 0.6 });
     vids.forEach(function(v) { io.observe(v); });
+})();
+
+/* ── Desktop: the flagship card nearest the middle of the screen plays its video by itself.
+   One at a time; scrolling hands over to the next. Hover still works on the others. ── */
+(function() {
+    if (REDUCED || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(hover: none)').matches) return;
+    var vids = Array.prototype.slice.call(document.querySelectorAll('.case-media video'));
+    if (!vids.length) return;
+    var vis = new Map(), current = null, raf = 0;
+    function pick() {
+        raf = 0;
+        var mid = innerHeight / 2, best = null, bestD = Infinity;
+        vis.forEach(function(ratio, v) {
+            if (ratio < 0.55) return;
+            var r = v.closest('.case-media').getBoundingClientRect();
+            var d = Math.abs(r.top + r.height / 2 - mid);
+            if (d < bestD) { bestD = d; best = v; }
+        });
+        if (best === current) return;
+        if (current) {
+            current.closest('.case-media').classList.remove('playing');
+            if (!current.closest('.case').matches(':hover')) current.pause();
+        }
+        current = best;
+        if (best) {
+            if (!best.src && best.dataset.src) best.src = best.dataset.src;
+            best.closest('.case-media').classList.add('playing');
+            best.play().catch(function() {});
+        }
+    }
+    function schedule() { if (!raf) raf = requestAnimationFrame(pick); }
+    var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(en) {
+            var v = en.target.querySelector('video');
+            if (en.isIntersecting) vis.set(v, en.intersectionRatio); else vis.delete(v);
+        });
+        schedule();
+    }, { threshold: [0, 0.25, 0.55, 0.75, 1] });
+    vids.forEach(function(v) { io.observe(v.closest('.case-media')); });
+    addEventListener('scroll', schedule, { passive: true });
 })();
 
 /* ── Command palette (⌘K): jump anywhere, do anything ── */
