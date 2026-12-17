@@ -379,6 +379,19 @@ button { font: inherit; }
   .log--soul > div > span { grid-column: 1 !important; }
   .log--soul > div > span:first-child { line-height: 1.5; }
 }
+
+/* ===== Contact sheet: mailto alone does nothing without a mail app (17.12) ===== */
+.csheet { margin: auto; border: 0; padding: 0; background: transparent; max-width: calc(100vw - 32px); }
+.csheet::backdrop { background: rgba(23,23,28,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.csheet__card { position: relative; width: 360px; max-width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px 22px; box-shadow: 0 30px 60px -30px rgba(40,30,20,.4); font-family: inherit; color: var(--ink); }
+.csheet__x { position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--soft); font-size: 18px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+.csheet__label { font-size: 13px; color: var(--ink-3); margin: 0 0 4px; }
+.csheet__addr { font-size: 20px; font-weight: 600; margin: 0 0 18px; letter-spacing: -.01em; }
+.csheet__row { display: grid; gap: 8px; }
+.csheet__row a, .csheet__row button { display: block; width: 100%; text-align: center; padding: 11px 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.csheet__row .is-main { background: var(--ink); color: #fff; border-color: var(--ink); }
+.csheet__note { margin: 14px 0 0; font-size: 13px; color: var(--ink-3); text-align: center; }
+.csheet__note a { color: inherit; }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -851,6 +864,35 @@ button { font: inherit; }
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }); }, { threshold: 0.3 });
     chats.forEach(function (c) { io.observe(c); });
   }
+})();
+</script>
+<dialog class="csheet" id="csheet" aria-label="Contact options">
+  <div class="csheet__card">
+    <button class="csheet__x" type="button" aria-label="Close" data-close>&times;</button>
+    <p class="csheet__label">Email me at</p>
+    <p class="csheet__addr">ilan@ilans.net</p>
+    <div class="csheet__row">
+      <button type="button" class="is-main" id="csCopy">Copy address</button>
+      <a id="csGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=ilan@ilans.net&amp;su=An%20agent%20like%20Lola" target="_blank" rel="noopener">Open in Gmail</a>
+      <a id="csMail" href="mailto:ilan@ilans.net?subject=An%20agent%20like%20Lola">Mail app</a>
+    </div>
+    <p class="csheet__note">or <a href="https://wa.me/972552930661?text=Hi%2C%20I%20came%20from%20the%20Lola%20page" target="_blank" rel="noopener">message Lola herself on WhatsApp</a> - she passes it on</p>
+  </div>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('csheet'); if(!d||!d.showModal) return;
+  var copy=document.getElementById('csCopy');
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+    if(a.id==='csMail') return;
+    a.addEventListener('click',function(e){ e.preventDefault(); copy.textContent='Copy address'; d.showModal(); });
+  });
+  d.addEventListener('click',function(e){ if(e.target===d||e.target.hasAttribute('data-close')) d.close(); });
+  copy.addEventListener('click',function(){
+    var done=function(){ copy.textContent='Copied ✓'; };
+    if(navigator.clipboard) navigator.clipboard.writeText('ilan@ilans.net').then(done,function(){ copy.textContent='ilan@ilans.net'; });
+    else copy.textContent='ilan@ilans.net';
+  });
 })();
 </script>
 </body>
