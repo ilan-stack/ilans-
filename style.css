@@ -475,10 +475,11 @@ html[data-theme="light"] .c-coral  { --c:#be123c; }
     letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--c);
     margin-bottom: 16px;
-    display: flex; align-items: center; gap: 10px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
 }
 .case-kicker .badge {
     color: var(--ok);
+    white-space: nowrap;
 }
 .case-title {
     font-size: clamp(28px, 3vw, 38px);
