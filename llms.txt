@@ -28,6 +28,7 @@ Works in Hebrew and English, in Tel Aviv or remote. Contact: ilan@ilans.net.
 
 ## Selected work
 
+- [Lola](https://ilans.net/work/lola.html): a personal AI agent in WhatsApp with a memory that cleans itself up, the initiative to speak first, and a written character; case study and a 72-second film.
 - [Lens](https://lens.ilans.net/): a free, non-profit reading and writing tool for people with dyslexia; web app, Chrome extension and Android, in four languages.
 - [Downshift](https://tapersafe.ilans.net/): a medication-tapering app on the App Store, 100% on-device.
 - [After Effects Hub](https://ae-hub.ilans.net/): ten AI modules inside After Effects.

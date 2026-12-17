@@ -78,6 +78,7 @@
         inside: '[data-focus="inside"]',
         lab: '[data-focus="lab"]',
         carscan: '[data-focus="carscan"]',
+        lola: '[data-focus="lola"]',
         'roborock': '[data-focus="roborock"]',
         library: '[data-focus="library"]',
         'stream-deck': '[data-focus="stream-deck"]',
