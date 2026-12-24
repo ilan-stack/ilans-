@@ -109,6 +109,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ilans.net/work/gate/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ilans.net/work/playbatch.html</loc>
     <lastmod>2026-06-14</lastmod>
     <changefreq>yearly</changefreq>

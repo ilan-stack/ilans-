@@ -1,0 +1,144 @@
+/* ============================================================
+   Design tokens - Ilan's default system
+   Neutral prefix (--ds-) so this drops into any project.
+   Brand here: road barrier - concrete, asphalt, signal red.
+   Origin: distilled from lens/src/tokens.css (the most complete
+   of ~40 token blocks across projects). Warm cream + forest green.
+   Swap the hex values per brand; keep the STRUCTURE and the
+   contrast relationships - those are the part that took work.
+   ============================================================ */
+
+:root {
+  /* === SURFACES (warm cream hierarchy) === */
+  --ds-canvas: #e4e9ec;              /* default page floor */
+  --ds-surface-soft: #d9e0e4;        /* section dividers */
+  --ds-surface-card: #f6f8f9;        /* feature + content cards */
+  --ds-surface-strong: #c8d2d8;
+  --ds-surface-dark: #1c2a35;        /* dark cards, footer */
+  --ds-surface-dark-elevated: #273845;
+
+  /* === TEXT === */
+  --ds-ink: #13202a;                 /* headlines, primary */
+  --ds-body-strong: #1f2e39;         /* emphasized prose */
+  --ds-body: #33434f;                /* default running text */
+  --ds-muted: #51616d;               /* sub-headings, captions */
+  --ds-muted-soft: #6d7c87;          /* fine print */
+  --ds-on-dark: #f6f8f9;
+  --ds-on-dark-soft: #adbbc5;
+
+  /* === BORDERS === */
+  --ds-hairline: #bccad1;
+  --ds-hairline-soft: #ced8dd;
+
+  /* === ACCENT - two-tone, WCAG 2.2 AA aligned ===
+     btn-bg / btn-edge: soft surface + mid border (3:1 for UI shapes)
+     accent: deep tone for links, focus rings, brand (4.5:1 for text)
+     Do not collapse these into one colour. That is the bug this
+     two-tone split exists to prevent. */
+  --ds-btn-bg: #ffd9d2;
+  --ds-btn-bg-hover: #ffc7bd;
+  --ds-btn-edge: #d4604e;
+  --ds-btn-edge-hover: #b8402d;
+  --ds-accent: #a82a18;
+  --ds-accent-hover: #861e0f;
+  --ds-accent-soft: #ffe6e1;
+  --ds-on-accent: #ffffff;
+
+  /* === SEMANTIC === */
+  --ds-success: #1d6b47;
+  --ds-warning: #c69a17;
+  --ds-error: #a82a18;
+
+  /* === TYPOGRAPHY === */
+  --ds-font-display: "Overpass", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-body: "Overpass", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-ui: "Overpass", "Helvetica Neue", Arial, sans-serif;
+  --ds-font-code: "Overpass Mono", ui-monospace, Menlo, monospace;
+
+  /* === SPACING (4px base) === */
+  --ds-space-xxs: 4px;
+  --ds-space-xs: 8px;
+  --ds-space-sm: 12px;
+  --ds-space-md: 16px;
+  --ds-space-lg: 24px;
+  --ds-space-xl: 32px;
+  --ds-space-xxl: 48px;
+  --ds-space-section: 96px;
+
+  /* === RADIUS === */
+  --ds-radius-xs: 4px;
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-xl: 16px;
+  --ds-radius-pill: 9999px;
+
+  /* === GLASS (see glass.css for the full panel recipe) === */
+  --ds-glass-bg: rgba(255, 255, 255, 0.10);
+  --ds-glass-border: rgba(255, 255, 255, 0.18);
+  --ds-glass-blur: 16px;
+  --ds-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.24);
+}
+
+/* Explicit dark choice wins in both directions. */
+:root[data-theme="dark"] {
+  --ds-canvas: #16222c;
+  --ds-surface-soft: #1c2b36;
+  --ds-surface-card: #223340;
+  --ds-surface-strong: #2e4250;
+  --ds-ink: #f3f6f8;
+  --ds-body-strong: #e4eaee;
+  --ds-body: #c9d3da;
+  --ds-muted: #a3b2bd;
+  --ds-muted-soft: #8798a4;
+  --ds-hairline: #374c5b;
+  --ds-hairline-soft: #2b3e4c;
+  --ds-btn-bg: #e2705d;
+  --ds-btn-bg-hover: #ec8877;
+  --ds-btn-edge: #ffb5a8;
+  --ds-btn-edge-hover: #ffd0c7;
+  --ds-accent: #ff9c8b;
+  --ds-accent-hover: #ffb9ad;
+  --ds-on-accent: #2a0b05;
+  --ds-accent-soft: #4a2a27;
+  --ds-success: #7fd1a6;
+  --ds-error: #ff9c8b;
+  --ds-glass-bg: rgba(255, 255, 255, 0.06);
+  --ds-glass-border: rgba(255, 255, 255, 0.12);
+}
+
+/* System default: no data-theme attribute is set at all, so guard
+   against an explicit light choice rather than keying on [data-theme="system"]. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ds-canvas: #16222c;
+    --ds-surface-soft: #1c2b36;
+    --ds-surface-card: #223340;
+    --ds-surface-strong: #2e4250;
+    --ds-ink: #f3f6f8;
+    --ds-body-strong: #e4eaee;
+    --ds-body: #c9d3da;
+    --ds-muted: #a3b2bd;
+    --ds-muted-soft: #8798a4;
+    --ds-hairline: #374c5b;
+    --ds-hairline-soft: #2b3e4c;
+    --ds-btn-bg: #e2705d;
+    --ds-btn-bg-hover: #ec8877;
+    --ds-btn-edge: #ffb5a8;
+    --ds-btn-edge-hover: #ffd0c7;
+    --ds-accent: #ff9c8b;
+    --ds-accent-hover: #ffb9ad;
+    --ds-on-accent: #2a0b05;
+  --ds-accent-soft: #4a2a27;
+  --ds-success: #7fd1a6;
+  --ds-error: #ff9c8b;
+    --ds-glass-bg: rgba(255, 255, 255, 0.06);
+    --ds-glass-border: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* RTL: logical properties only. In RTL, w:jc-style "right" alignment
+   flips wrong - use start/end everywhere. */
+[dir="rtl"] { direction: rtl; }
+.ds-text-start { text-align: start; }
+.ds-text-end { text-align: end; }
