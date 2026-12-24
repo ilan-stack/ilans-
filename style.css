@@ -628,6 +628,10 @@ html[data-theme="light"] .c-coral  { --c:#be123c; }
     padding: 22px 26px;
     border-color: rgba(138,123,255,0.22);
 }
+/* 16 cards leave two empty columns in the last row: the wide card fills them (not while a filter is on) */
+@media (min-width: 981px) {
+    .mini-grid:not(:has(> .mini[hidden])) > .mini-wide { grid-column: span 2; }
+}
 .mini-wide:hover { border-color: rgba(138,123,255,0.45); }
 .mini-wide-avatar {
     width: 52px; height: 52px;

@@ -133,7 +133,7 @@
     <link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/fonts.css?v=1">
-    <link rel="stylesheet" href="style.css?v=69">
+    <link rel="stylesheet" href="style.css?v=70">
 <!-- page transitions (js/pen-transition.js): cover the page before first paint when arriving from a transition -->
 <style>html.pen-arrive body::after{content:"";position:fixed;inset:0;z-index:2147483647;background:var(--bg,#0b0b0d);opacity:1;pointer-events:none}</style>
 <script>(function(){try{var d=document.documentElement,s=sessionStorage,a=+s.getItem('penArrive')||0,b=+s.getItem('penSoft')||0,n=Date.now();s.removeItem('penArrive');s.removeItem('penSoft');if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(a&&n-a<5000)d.classList.add('pen-arrive');else if(b&&n-b<5000)d.classList.add('pen-arrive','pen-soft');else return;setTimeout(function(){d.classList.remove('pen-arrive','pen-soft')},3000);}catch(e){}})();</script>
@@ -267,7 +267,7 @@
             </div>
         </article>
 
-        <!-- MORE PROJECTS: 15 more, filterable; phones show 6 until "Show all" -->
+        <!-- MORE PROJECTS: 16 more, filterable; phones show 6 until "Show all" -->
         <div class="reveal more-head" id="more-work">
             <p class="section-label"><span class="idx">02</span> More projects</p>
         </div>
@@ -359,6 +359,20 @@
                     <div class="mini-links">
                         <a href="https://dnswatch.ilans.net/" target="_blank" rel="noopener">Case study →</a>
                         <a href="https://dnswatch.ilans.net/simple" target="_blank" rel="noopener" class="case-link">Explained simply →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mini reveal c-coral" data-focus="gate" data-cat="agents" style="--i:6">
+                <a href="work/gate/" class="mini-media" aria-label="Get Past the Gate - play the demo">
+                    <picture><source srcset="images/gate-preview.webp" type="image/webp"><img src="images/gate-preview.jpg" alt="Get Past the Gate - a road barrier stops a request to pay 1000 to Yossi, and the answer is Refused" class="has-video" loading="lazy" decoding="async"></picture>
+                    <video data-src="videos/gate-preview.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+                </a>
+                <div class="mini-body">
+                    <h3 class="mini-title"><a href="work/gate/">Get Past the Gate</a> <span class="chip">Playable demo</span></h3>
+                    <p class="mini-desc">You play an AI agent that was allowed to do one thing, and try to do anything else. The gate that stops you comes with a mathematical proof, and I broke it seven ways to check that the proof notices.</p>
+                    <div class="mini-links">
+                        <a href="work/gate/">Try to get past it →</a>
                     </div>
                 </div>
             </div>
@@ -502,7 +516,7 @@
             </div>
 
         </div>
-        <button type="button" class="more-toggle" id="moreToggle">Show all 15 projects ↓</button>
+        <button type="button" class="more-toggle" id="moreToggle">Show all 16 projects ↓</button>
         <p class="more-gh">See more on <a href="https://github.com/ilan-stack?tab=repositories" target="_blank" rel="noopener">GitHub</a></p>
 
         <div class="cta-band reveal">
