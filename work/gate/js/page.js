@@ -1,5 +1,5 @@
 import { Gate, WINDOW, READ, REMIND, isSame } from './gate.js';
-import { show, answer } from './scene.js';
+import { show, answer } from './scene.js?v=2';
 
 const OWNER = 1, YOU = 2, NOON = 12 * 3600;
 const NAMES = { 0: 'Read', 2: 'Send', 3: 'Pay', 4: 'Delete', 200: 'Unknown tool' };

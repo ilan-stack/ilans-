@@ -10,44 +10,44 @@
 
 :root {
   /* === SURFACES (warm cream hierarchy) === */
-  --ds-canvas: #e4e9ec;              /* default page floor */
-  --ds-surface-soft: #d9e0e4;        /* section dividers */
-  --ds-surface-card: #f6f8f9;        /* feature + content cards */
-  --ds-surface-strong: #c8d2d8;
-  --ds-surface-dark: #1c2a35;        /* dark cards, footer */
-  --ds-surface-dark-elevated: #273845;
+  --ds-canvas: #17141f;              /* default page floor */
+  --ds-surface-soft: #1f1b2a;        /* section dividers */
+  --ds-surface-card: #2a2538;        /* feature + content cards */
+  --ds-surface-strong: #3d3650;
+  --ds-surface-dark: #100e17;        /* dark cards, footer */
+  --ds-surface-dark-elevated: #241f30;
 
   /* === TEXT === */
-  --ds-ink: #13202a;                 /* headlines, primary */
-  --ds-body-strong: #1f2e39;         /* emphasized prose */
-  --ds-body: #33434f;                /* default running text */
-  --ds-muted: #51616d;               /* sub-headings, captions */
-  --ds-muted-soft: #6d7c87;          /* fine print */
-  --ds-on-dark: #f6f8f9;
-  --ds-on-dark-soft: #adbbc5;
+  --ds-ink: #fbf6f3;                 /* headlines, primary */
+  --ds-body-strong: #efe6e6;         /* emphasized prose */
+  --ds-body: #d9cfd6;                /* default running text */
+  --ds-muted: #b3a7b6;               /* sub-headings, captions */
+  --ds-muted-soft: #83778c;          /* fine print */
+  --ds-on-dark: #fbf6f3;
+  --ds-on-dark-soft: #c9bdca;
 
   /* === BORDERS === */
-  --ds-hairline: #bccad1;
-  --ds-hairline-soft: #ced8dd;
+  --ds-hairline: #453d56;
+  --ds-hairline-soft: #332d41;
 
   /* === ACCENT - two-tone, WCAG 2.2 AA aligned ===
      btn-bg / btn-edge: soft surface + mid border (3:1 for UI shapes)
      accent: deep tone for links, focus rings, brand (4.5:1 for text)
      Do not collapse these into one colour. That is the bug this
      two-tone split exists to prevent. */
-  --ds-btn-bg: #ffd9d2;
-  --ds-btn-bg-hover: #ffc7bd;
-  --ds-btn-edge: #d4604e;
-  --ds-btn-edge-hover: #b8402d;
-  --ds-accent: #a82a18;
-  --ds-accent-hover: #861e0f;
-  --ds-accent-soft: #ffe6e1;
-  --ds-on-accent: #ffffff;
+  --ds-btn-bg: #2a2538;
+  --ds-btn-bg-hover: #3a3350;
+  --ds-btn-edge: #83778c;
+  --ds-btn-edge-hover: #f4b797;
+  --ds-accent: #ffb48f;
+  --ds-accent-hover: #ffd0b8;
+  --ds-accent-soft: #4a2f33;
+  --ds-on-accent: #2a120a;
 
   /* === SEMANTIC === */
-  --ds-success: #1d6b47;
-  --ds-warning: #c69a17;
-  --ds-error: #a82a18;
+  --ds-success: #7be3a4;
+  --ds-warning: #ffc04d;
+  --ds-error: #ff8573;
 
   /* === TYPOGRAPHY === */
   --ds-font-display: "Overpass", "Helvetica Neue", Arial, sans-serif;
@@ -80,63 +80,26 @@
   --ds-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.24);
 }
 
-/* Explicit dark choice wins in both directions. */
-:root[data-theme="dark"] {
-  --ds-canvas: #16222c;
-  --ds-surface-soft: #1c2b36;
-  --ds-surface-card: #223340;
-  --ds-surface-strong: #2e4250;
-  --ds-ink: #f3f6f8;
-  --ds-body-strong: #e4eaee;
-  --ds-body: #c9d3da;
-  --ds-muted: #a3b2bd;
-  --ds-muted-soft: #8798a4;
-  --ds-hairline: #374c5b;
-  --ds-hairline-soft: #2b3e4c;
-  --ds-btn-bg: #e2705d;
-  --ds-btn-bg-hover: #ec8877;
-  --ds-btn-edge: #ffb5a8;
-  --ds-btn-edge-hover: #ffd0c7;
-  --ds-accent: #ff9c8b;
-  --ds-accent-hover: #ffb9ad;
-  --ds-on-accent: #2a0b05;
-  --ds-accent-soft: #4a2a27;
-  --ds-success: #7fd1a6;
-  --ds-error: #ff9c8b;
-  --ds-glass-bg: rgba(255, 255, 255, 0.06);
-  --ds-glass-border: rgba(255, 255, 255, 0.12);
+/* The page starts at dusk and ends in the morning. This part is the morning. */
+.day {
+  --ds-canvas: #f3e9ea;
+  --ds-surface-soft: #eadde1;
+  --ds-surface-card: #fffafa;
+  --ds-surface-strong: #dccbd3;
+  --ds-ink: #231c33;
+  --ds-body-strong: #31294a;
+  --ds-body: #483f56;
+  --ds-muted: #655a72;
+  --ds-muted-soft: #85798f;
+  --ds-hairline: #d3c1cb;
+  --ds-hairline-soft: #e2d4da;
+  --ds-accent: #a5301c;
+  --ds-accent-hover: #7d2010;
+  --ds-accent-soft: #ffe0d6;
+  --ds-on-accent: #ffffff;
+  --ds-success: #1d6b47;
+  --ds-error: #a5301c;
 }
-
-/* System default: no data-theme attribute is set at all, so guard
-   against an explicit light choice rather than keying on [data-theme="system"]. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --ds-canvas: #16222c;
-    --ds-surface-soft: #1c2b36;
-    --ds-surface-card: #223340;
-    --ds-surface-strong: #2e4250;
-    --ds-ink: #f3f6f8;
-    --ds-body-strong: #e4eaee;
-    --ds-body: #c9d3da;
-    --ds-muted: #a3b2bd;
-    --ds-muted-soft: #8798a4;
-    --ds-hairline: #374c5b;
-    --ds-hairline-soft: #2b3e4c;
-    --ds-btn-bg: #e2705d;
-    --ds-btn-bg-hover: #ec8877;
-    --ds-btn-edge: #ffb5a8;
-    --ds-btn-edge-hover: #ffd0c7;
-    --ds-accent: #ff9c8b;
-    --ds-accent-hover: #ffb9ad;
-    --ds-on-accent: #2a0b05;
-  --ds-accent-soft: #4a2a27;
-  --ds-success: #7fd1a6;
-  --ds-error: #ff9c8b;
-    --ds-glass-bg: rgba(255, 255, 255, 0.06);
-    --ds-glass-border: rgba(255, 255, 255, 0.12);
-  }
-}
-
 /* RTL: logical properties only. In RTL, w:jc-style "right" alignment
    flips wrong - use start/end everywhere. */
 [dir="rtl"] { direction: rtl; }

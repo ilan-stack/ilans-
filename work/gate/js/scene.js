@@ -120,4 +120,42 @@ size(); quiet();
 
 /* ---- The two pictures of how it was made ---- */
 const slider = $('compare-at'), compare = $('compare');
-slider.oninput = () => compare.style.setProperty('--at', `${slider.value}%`);
+const split = (at) => compare.style.setProperty('--at', `${at}%`);
+const drag = (e) => {
+  const box = compare.getBoundingClientRect(), at = Math.min(100, Math.max(0, (e.clientX - box.left) / box.width * 100));
+  slider.value = at; split(at);
+};
+slider.oninput = () => split(slider.value);
+compare.onpointerdown = (e) => { if (e.button) return; compare.setPointerCapture(e.pointerId); slider.focus({ preventScroll: true }); drag(e); };
+compare.onmousedown = (e) => e.preventDefault();      // keep the focus on the slider, so the arrow keys go on working
+compare.onpointermove = (e) => { if (compare.hasPointerCapture(e.pointerId)) drag(e); };
+
+/* ---- The same scene in 3D, loaded only when somebody asks for it ---- */
+const turn = $('turn'), tools = $('turn-tools'), note3d = $('turn-note'), hint = note3d.textContent;
+let world = null, view = null, live = false;
+const glide = (to) => new Promise((done) => {
+  const from = Number(slider.value), t0 = performance.now(), long = calm.matches ? 0 : 650;
+  const go = (t) => { const k = long ? Math.min(1, (t - t0) / long) : 1, s = from + (to - from) * (1 - (1 - k) ** 3); slider.value = s; split(s); k < 1 ? requestAnimationFrame(go) : done(); };
+  requestAnimationFrame(go);
+});
+if (!window.WebGL2RenderingContext || !window.DecompressionStream) turn.parentElement.hidden = true;
+turn.onclick = async () => {
+  turn.disabled = true;
+  if (live) {
+    live = false; tools.hidden = true; await world.to({}, 6); compare.classList.remove('live'); slider.disabled = false; await glide(50);
+    turn.textContent = 'Turn the scene around'; note3d.textContent = hint; turn.disabled = false; return;
+  }
+  note3d.textContent = 'Loading the models.';
+  try {
+    if (!world) {
+      view = document.createElement('canvas'); view.tabIndex = 0; view.setAttribute('role', 'img');
+      view.setAttribute('aria-label', 'The grey models in 3D. Arrow keys turn the scene, plus and minus move closer and back.'); compare.append(view);
+      world = await (await import('./orbit.js')).open(view, calm.matches);
+    }
+    await glide(100); live = true; slider.disabled = true; compare.classList.add('live'); tools.hidden = false;
+    turn.textContent = 'Back to the pictures'; note3d.textContent = matchMedia('(pointer: coarse)').matches ? 'Drag sideways to turn, pinch to move closer.' : 'Drag to turn.';
+    world.to({ yaw: -24, pitch: 9 }, 2.2);
+  } catch { view?.remove(); world = null; note3d.textContent = 'The 3D view could not open in this browser.'; }
+  turn.disabled = false;
+};
+for (const b of tools.children) b.onclick = () => world.move({ near: Number(b.dataset.near) }, 6);
