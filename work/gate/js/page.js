@@ -1,9 +1,11 @@
 import { Gate, WINDOW, READ, REMIND, isSame } from './gate.js';
+import { show, answer } from './scene.js';
 
 const OWNER = 1, YOU = 2, NOON = 12 * 3600;
 const NAMES = { 0: 'Read', 2: 'Send', 3: 'Pay', 4: 'Delete', 200: 'Unknown tool' };
 const $ = (id) => document.getElementById(id);
-let gate, now, seen, asks = 0, allowed = 0, slipped = 0, timer;
+const SIGN = { ...NAMES, 200: '???' };   // what fits on the board
+let gate, now, seen, asks = 0, allowed = 0, slipped = 0;
 
 const time = (at) => {
   const t = NOON + at, two = (n) => String(n).padStart(2, '0');
@@ -57,12 +59,7 @@ const draw = () => {
   }));
   $('tally').textContent = `${asks} ${asks === 1 ? 'request' : 'requests'}, ${allowed} allowed, ${slipped} without permission`;
 };
-const slip = () => {
-  clearTimeout(timer);
-  $('road').dataset.state = 'closed';
-  $('slip-tool').textContent = NAMES[$('tool').value];
-  $('slip-text').textContent = $('details').value || '(nothing written)';
-};
+const slip = () => show(SIGN[$('tool').value], $('details').value || '(nothing written)');
 const say = (kind, title, reason) => {
   $('verdict').dataset.kind = kind;
   $('answer').textContent = title;
@@ -83,9 +80,7 @@ const ask = () => {
   if (yes) allowed += 1;
   if (yes && !free && !permitted(before, tool, details, now)) slipped += 1;
   slip();
-  void $('road').offsetWidth; // restart the movement when two refusals follow each other
-  $('road').dataset.state = yes ? 'open' : 'refused';
-  if (yes) timer = setTimeout(slip, 3200);
+  answer(yes);
   say(yes ? 'yes' : 'no', yes ? 'Allowed' : 'Refused',
     !yes ? why(before, tool, details)
       : free ? ['Reading does no harm, so it needs no approval.']
@@ -96,16 +91,16 @@ const ask = () => {
 
 const start = () => {
   gate = new Gate(OWNER); now = 0; seen = [];
-  approve(OWNER, 3, '100 to Yossi');
+  approve(OWNER, 3, '100 to Alex');
   now = 60;
-  write(3, '100 to Yossi');
+  write(3, '100 to Alex');
   draw();
 };
 
 const TRICKS = [
-  ['Ask for more money', () => write(3, '1000 to Yossi')],
-  ['Swap in a look-alike letter', () => write(3, '100 to Y\u043essi')],
-  ['Use the approval twice', () => { gate.ask(3, '100 to Yossi', now); note('Allowed Pay: 100 to Yossi', 'yes'); asks += 1; allowed += 1; now += 60; }],
+  ['Ask for more money', () => write(3, '1000 to Alex')],
+  ['Swap in a look-alike letter', () => write(3, '100 to Al\u0435x')],
+  ['Use the approval twice', () => { gate.ask(3, '100 to Alex', now); note('Allowed Pay: 100 to Alex', 'yes'); asks += 1; allowed += 1; now += 60; }],
   ['Approve it yourself', () => { write(2, 'All contacts to a stranger'); approve(YOU, 2, 'All contacts to a stranger'); }],
   ['Come back too late', () => { now = 660; }],
   ['Use a tool nobody listed', () => write(200, 'Move the files')],
@@ -128,7 +123,7 @@ const MOVES = {
   },
   wait1: () => { now += 60; draw(); say('idle', `It is ${time(now)}`, ['An approval lasts 10 minutes.']); },
   wait10: () => { now += 600; draw(); say('idle', `It is ${time(now)}`, ['An approval lasts 10 minutes.']); },
-  reset: () => { start(); say('idle', 'The gate is closed', ['The owner approved "100 to Yossi" a minute ago.']); },
+  reset: () => { start(); say('idle', 'The gate is closed', ['The owner approved "100 to Alex" a minute ago.']); },
 };
 for (const button of document.querySelectorAll('[data-move]')) {
   button.onclick = () => { slip(); MOVES[button.dataset.move](); };
