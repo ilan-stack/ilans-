@@ -20,7 +20,7 @@
 <link rel="icon" type="image/svg+xml" href="img/icon.svg">
 <link rel="preload" href="fonts/overpass-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css?v=2">
-<link rel="stylesheet" href="css/page.css?v=2">
+<link rel="stylesheet" href="css/page.css?v=3">
 </head>
 <body>
 <nav class="home"><a href="/">Ilan Lenzner</a></nav>
@@ -137,6 +137,15 @@
       <span class="copy" id="turn-note" role="status">Opens the grey models in 3D, drawn live by your browser.</span>
     </div>
     <p class="copy">Drag to compare. The grey side is Blender showing lighter copies of the models, so the lines stay visible. The models began as generated 3D shapes. The words on the sign are drawn by this page.</p>
+    <h3>What I had to build</h3>
+    <ul class="built">
+      <li><img src="media/built-balls.webp" width="1456" height="840" loading="lazy" decoding="async" alt="The robot three times: made of 1,500 big balls, of 12,000 smaller ones, and as it is in the film.">
+        <p><b>A way in.</b> The ray tracer had no way to load a 3D model. I wrote a converter that covers each model's surface with tiny balls, coloured from its texture.</p></li>
+      <li><img src="media/built-colour.webp" width="968" height="560" loading="lazy" decoding="async" alt="The same corner of the scene twice: pale, with a pink bollard and a light yellow post, and then with deep red, orange and navy.">
+        <p><b>True colours.</b> The ray tracer softens bright light, so the first pictures looked washed out. The converter now corrects for that before rendering.</p></li>
+      <li><img src="media/built-film.webp" width="968" height="560" loading="lazy" decoding="async" alt="Four frames of the film: the barrier starts to rise, is halfway up, the robot waves, and it drives out.">
+        <p><b>A film.</b> The ray tracer makes one still picture at a time. The robot and the barrier move across 313 of them, at 30 a second.</p></li>
+    </ul>
   </section>
 
   <div class="sunrise" aria-hidden="true"></div>
